@@ -1,979 +1,1149 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Operating Systems — Exam Revision</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #f3f0e6;
-  color: #35352f;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 17px;
-  line-height: 1.75;
-}
-
-/* CSS-only navigation tabs */
-.tab-radio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  gap: 0;
-  padding: 10px 12px;
-  background: #e8e4d8;
-  border-bottom: 1px solid #d5d0c2;
-}
-
-nav label {
-  width: 150px;
-  padding: 8px 10px;
-  text-align: center;
-  color: #5b5a50;
-  font: 600 14px/1.4 Arial, sans-serif;
-  cursor: pointer;
-  border-radius: 5px;
-}
-
-nav label:hover {
-  background: #ddd8ca;
-}
-
-/* Active navigation tab */
-#tab-chapters:checked ~ nav label[for="tab-chapters"],
-#tab-quiz:checked ~ nav label[for="tab-quiz"],
-#tab-old-exams:checked ~ nav label[for="tab-old-exams"] {
-  background: #d8dfd0;
-  color: #304332;
-}
-
-header {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 76px 22px 12px;
-  text-align: center;
-}
-
-header h1 {
-  margin: 0;
-  color: #343b32;
-  font: 600 25px/1.35 Georgia, serif;
-}
-
-header p {
-  margin: 5px 0;
-  color: #77766c;
-  font: 13px/1.5 Arial, sans-serif;
-}
-
-main {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 8px 22px 55px;
-}
-
-/* Hide all sections by default */
-main section {
-  display: none;
-}
-
-/* Show only the selected section */
-#tab-chapters:checked ~ main #chapters,
-#tab-quiz:checked ~ main #quiz,
-#tab-old-exams:checked ~ main #old-exams {
-  display: block;
-}
-
-h2 {
-  margin: 12px 0 20px;
-  padding-bottom: 10px;
-  color: #354638;
-  border-bottom: 1px solid #d2d0c3;
-  font-size: 25px;
-  line-height: 1.35;
-}
-
-h3 {
-  margin: 28px 0 10px;
-  color: #40533f;
-  font-size: 21px;
-  line-height: 1.4;
-}
-
-h4 {
-  margin: 21px 0 5px;
-  color: #555b49;
-  font-size: 18px;
-  line-height: 1.4;
-}
-
-p {
-  margin: 7px 0 12px;
-}
-
-ul, ol {
-  margin: 7px 0 14px;
-  padding-left: 25px;
-}
-
-li {
-  margin: 4px 0;
-}
-
-.intro, .topic, .answer {
-  margin: 14px 0 20px;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-}
-
-.intro {
-  padding: 10px 14px;
-  background: #e9e8dc;
-  border-left: 3px solid #87977e;
-}
-
-.topic h3 {
-  margin-top: 0;
-}
-
-.answer {
-  padding-bottom: 14px;
-  border-bottom: 1px solid #dedacd;
-}
-
-.answer p {
-  margin: 3px 0 7px;
-}
-
-.question {
-  color: #394b3b;
-  font-weight: bold;
-}
-
-table {
-  width: 100%;
-  margin: 12px 0 18px;
-  border-collapse: collapse;
-  font-size: 15px;
-}
-
-th, td {
-  padding: 8px 10px;
-  border: 1px solid #d8d4c8;
-  text-align: left;
-  vertical-align: top;
-}
-
-th {
-  background: #e8e7dc;
-  color: #3d4b3b;
-}
-
-.formula {
-  display: block;
-  margin: 9px 0;
-  padding: 8px 12px;
-  background: #e9e8dc;
-  color: #3b4a3b;
-  font-weight: bold;
-}
-
-footer {
-  padding: 18px;
-  text-align: center;
-  color: #858276;
-  font: 12px Arial, sans-serif;
-}
-
-/* Mobile design */
-@media (max-width: 520px) {
-  body {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  nav {
-    padding: 8px 5px;
-  }
-
-  nav label {
-    width: 33.333%;
-    padding: 9px 3px;
-    font-size: 13px;
-  }
-
-  header {
-    padding: 72px 16px 10px;
-  }
-
-  header h1 {
-    font-size: 22px;
-  }
-
-  main {
-    padding: 8px 18px 40px;
-  }
-
-  h2 {
-    font-size: 23px;
-  }
-
-  h3 {
-    font-size: 19px;
-  }
-
-  h4 {
-    font-size: 17px;
-  }
-
-  table {
-    font-size: 14px;
-  }
-
-  th, td {
-    padding: 6px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<!-- Navigation selection -->
-<input class="tab-radio" type="radio" name="revision-tab" id="tab-chapters" checked>
-<input class="tab-radio" type="radio" name="revision-tab" id="tab-quiz">
-<input class="tab-radio" type="radio" name="revision-tab" id="tab-old-exams">
-
-<!-- Fixed navigation -->
-<nav>
-  <label for="tab-chapters">Chapters</label>
-  <label for="tab-quiz">Quiz</label>
-  <label for="tab-old-exams">Old exams</label>
-</nav>
-
-<header>
-  <h1>Operating Systems</h1>
-  <p>Full Exam Revision · Chapters 1–4 · Quiz · Old Exams</p>
-</header>
-
-<main>
-
-<!-- ================================= -->
-<!-- CHAPTERS -->
-<!-- ================================= -->
-
-<section id="chapters">
-
-<h2>1. Chapters Revision</h2>
-
-<div class="intro">
-  <b>Study focus:</b> Learn the definitions, comparisons, process states, system calls, IPC models, CPU scheduling algorithms, and formulas below. Notes follow the four lecture chapters.
-</div>
-
-<div class="topic">
-
-<h3>Chapter 1 — Introduction to Operating Systems</h3>
-
-<h4>Operating System (OS)</h4>
-<p>An OS is software that acts as an intermediary between the user and computer hardware.</p>
-
-<h4>Goals of an OS</h4>
-<ul>
-  <li>Execute user programs and make solving user problems easier.</li>
-  <li>Make the computer system convenient to use.</li>
-  <li>Use computer hardware efficiently.</li>
-</ul>
-
-<h4>Main OS Components</h4>
-<ul>
-  <li><b>Kernel:</b> Core part of the OS; manages system resources.</li>
-  <li><b>System programs:</b> Utilities supplied with the OS, e.g. Command Prompt and File Explorer.</li>
-  <li><b>Application programs:</b> Programs for user tasks, e.g. Word and web browsers.</li>
-  <li><b>Middleware:</b> Software frameworks that provide additional services to application developers.</li>
-</ul>
-
-<h4>Computer-System Components</h4>
-<ul>
-  <li><b>Hardware:</b> CPU, memory, and I/O devices.</li>
-  <li><b>Operating system:</b> Controls and coordinates hardware use.</li>
-  <li><b>Application programs:</b> Use system resources to solve user problems.</li>
-  <li><b>Users:</b> People, machines, or other computers.</li>
-</ul>
-
-<h4>Computer-System Organization</h4>
-<p>CPU executes instructions; RAM stores currently used programs and data; I/O devices provide input and output; the system bus connects components.</p>
-
-<h4>Interrupts and I/O</h4>
-<p>An <b>interrupt</b> is a signal informing the CPU that an event requires attention, such as I/O completion or keyboard input.</p>
-<ul>
-  <li><b>Device driver:</b> Software that lets the OS communicate with a hardware device.</li>
-  <li><b>Device controller:</b> Hardware that manages operations for a specific device.</li>
-  <li><b>Nonmaskable interrupt:</b> Cannot normally be disabled; used for serious events.</li>
-  <li><b>Maskable interrupt:</b> Can temporarily be disabled by the CPU.</li>
-</ul>
-
-<h4>Storage Structure</h4>
-<ul>
-  <li><b>RAM:</b> Temporary, volatile memory; loses contents when power is off.</li>
-  <li><b>Secondary storage:</b> Keeps data without power; examples: HDD and SSD.</li>
-  <li><b>HDD:</b> Magnetic disks with moving parts; generally slower.</li>
-  <li><b>SSD:</b> Flash memory with no moving parts; generally faster.</li>
-  <li><b>Cache:</b> Small, high-speed memory storing frequently used data.</li>
-  <li><b>Registers:</b> Very small, very fast storage locations inside the CPU.</li>
-</ul>
-
-<h4>Computer-System Architecture</h4>
-<ul>
-  <li><b>Single-processor system:</b> Has one main CPU.</li>
-  <li><b>Multiprocessor system:</b> Has two or more processors working together; can improve performance and reliability.</li>
-  <li><b>Clustered system:</b> Two or more independent computers connected to work together, often sharing storage.</li>
-</ul>
-
-<h4>Multiprogramming vs Multitasking</h4>
-<table>
-<tr><th>Multiprogramming</th><th>Multitasking</th></tr>
-<tr>
-  <td>Several programs are kept in memory at the same time.</td>
-  <td>Tasks appear to run together by rapidly switching CPU time.</td>
-</tr>
-<tr>
-  <td>When one waits for I/O, the CPU runs another.</td>
-  <td>Each task receives a small amount of CPU time.</td>
-</tr>
-<tr>
-  <td>Goal: increase CPU utilization.</td>
-  <td>Goal: responsive use of multiple applications.</td>
-</tr>
-</table>
-
-<h4>Dual-Mode Operation</h4>
-<table>
-<tr><th>User Mode</th><th>Kernel Mode</th></tr>
-<tr>
-  <td>Application programs run here.</td>
-  <td>OS core performs privileged operations here.</td>
-</tr>
-<tr>
-  <td>Limited access to system resources.</td>
-  <td>Access to hardware and important resources.</td>
-</tr>
-<tr>
-  <td>Cannot execute privileged instructions.</td>
-  <td>Can execute privileged instructions.</td>
-</tr>
-</table>
-
-<p><b>Timer:</b> A hardware mechanism that prevents a process from using the CPU for too long without interruption.</p>
-
-<h4>Resource Management</h4>
-<ul>
-  <li><b>Process management:</b> Creates, terminates, and schedules processes.</li>
-  <li><b>Memory management:</b> Tracks, allocates, and frees RAM.</li>
-  <li><b>File management:</b> Creates, deletes, organizes, and controls access to files.</li>
-  <li><b>Mass-storage management:</b> Manages storage allocation, free space, and disk scheduling.</li>
-  <li><b>Cache management:</b> Stores frequently used data for faster access.</li>
-  <li><b>I/O management:</b> Controls devices, drivers, data transfers, and interrupts.</li>
-</ul>
-
-</div>
-
-<div class="topic">
-
-<h3>Chapter 2 — Operating-System Structures</h3>
-
-<h4>Operating-System Services</h4>
-<p>OS services are functions provided to help users and application programs use computer hardware efficiently and safely.</p>
-
-<p><b>Services that help users:</b></p>
-<ol>
-  <li>User interface — allows users to interact with the computer.</li>
-  <li>Program execution — loads, runs, and ends a program.</li>
-  <li>I/O operations — performs input and output.</li>
-  <li>File-system manipulation — creates, deletes, reads, writes, and searches files/directories.</li>
-  <li>Communications — allows processes to exchange information.</li>
-  <li>Error detection — detects and responds to system errors.</li>
-</ol>
-
-<p><b>Services for efficient system operation:</b> Resource allocation (distributes CPU, memory, storage, and I/O); logging/accounting (records resource usage); protection and security (controls access and protects resources).</p>
-
-<h4>User Interfaces</h4>
-<ul>
-  <li><b>CLI:</b> Command-Line Interface; users type commands.</li>
-  <li><b>GUI:</b> Graphical User Interface; users interact through windows, icons, and menus.</li>
-  <li>Other interfaces include touch-screen and batch.</li>
-</ul>
-
-<h4>System Calls</h4>
-<p>A <b>system call</b> is the programmatic way a running program requests a service from the OS kernel. Programs commonly use an API to access OS services instead of calling system calls directly.</p>
-
-<h4>Six Categories of System Calls</h4>
-<ol>
-  <li>Process control</li>
-  <li>File management</li>
-  <li>Device management</li>
-  <li>Information maintenance</li>
-  <li>Communications</li>
-  <li>Protection</li>
-</ol>
-
-<h4>API vs ABI</h4>
-<table>
-<tr><th>API</th><th>ABI</th></tr>
-<tr>
-  <td>Application Programming Interface.</td>
-  <td>Application Binary Interface.</td>
-</tr>
-<tr>
-  <td>Defines how source code uses functions and services.</td>
-  <td>Defines low-level binary rules for compiled programs to work with the OS or other software.</td>
-</tr>
-<tr>
-  <td>Mainly used by programmers during software development.</td>
-  <td>Applies when compiled programs interact at binary level.</td>
-</tr>
-</table>
-
-<h4>System Services / Utilities</h4>
-<p>System utilities provide a convenient environment for program development and execution. Examples include file-management tools, status tools, file-modification tools, programming-language support, program loading/execution, communications, and background services.</p>
-
-<h4>Linker and Loader</h4>
-<ul>
-  <li><b>Linker:</b> Combines object files and libraries into one executable file.</li>
-  <li><b>Loader:</b> Loads an executable program into memory for execution.</li>
-</ul>
-
-<h4>Operating-System Structures</h4>
-<ul>
-  <li><b>Monolithic:</b> Most OS services run together in one large kernel.</li>
-  <li><b>Layered:</b> OS is organized into layers; each uses services of the layer below.</li>
-  <li><b>Microkernel:</b> Keeps essential functions in the kernel; other services run outside it.</li>
-  <li><b>Modular:</b> Uses separate modules that can be added to or removed from the kernel.</li>
-  <li><b>Hybrid:</b> Combines features of different structures.</li>
-</ul>
-
-<p><b>Virtualization:</b> Technology that allows one physical computer to run multiple virtual computers or operating systems.</p>
-
-</div>
-
-<div class="topic">
-
-<h3>Chapter 3 — Processes</h3>
-
-<h4>Process</h4>
-<p>A <b>process</b> is a program in execution. A program is passive; a process is active.</p>
-
-<h4>Five Major Process States</h4>
-<table>
-<tr><th>State</th><th>Meaning</th></tr>
-<tr><td>New</td><td>Process is being created.</td></tr>
-<tr><td>Ready</td><td>Prepared to run and waiting for CPU.</td></tr>
-<tr><td>Running</td><td>CPU is executing the process.</td></tr>
-<tr><td>Waiting / Blocked</td><td>Waiting for an event or I/O operation.</td></tr>
-<tr><td>Terminated</td><td>Process has finished or has been stopped.</td></tr>
-</table>
-
-<h4>Process Control Block (PCB)</h4>
-<p>A <b>PCB</b> is a data structure that stores information about a process and helps the OS manage and resume it. It typically contains process state, process ID, program counter, CPU registers, scheduling information, memory information, and I/O status.</p>
-
-<h4>Process Scheduling Queues</h4>
-<ul>
-  <li><b>Job queue:</b> All processes in the system.</li>
-  <li><b>Ready queue:</b> Processes in memory ready and waiting for CPU time.</li>
-  <li><b>Device / I/O queue:</b> Processes waiting for a particular I/O device.</li>
-</ul>
-
-<h4>CPU Scheduler and Context Switch</h4>
-<p><b>CPU scheduler:</b> Selects a process from the ready queue to receive the CPU.</p>
-<p><b>Context switch:</b> The OS saves the current process state in its PCB and loads another process state from its PCB.</p>
-
-<h4>Threads</h4>
-<p>A <b>thread</b> is the smallest unit of CPU execution within a process. Benefits of multithreading: <b>responsiveness, resource sharing, economy, and scalability.</b></p>
-
-<h4>Process Creation and Termination</h4>
-<ul>
-  <li>A parent process can create child processes.</li>
-  <li>Parent and child may execute concurrently, or the parent may wait for the child to finish.</li>
-  <li>Processes may share all, some, or none of their resources.</li>
-  <li>A process terminates when it finishes or is stopped by the OS.</li>
-</ul>
-
-<h4>Concurrency vs Parallelism</h4>
-<table>
-<tr><th>Concurrency</th><th>Parallelism</th></tr>
-<tr>
-  <td>Tasks make progress in overlapping periods, often by switching between them.</td>
-  <td>Tasks execute at the same time on different CPU cores/processors.</td>
-</tr>
-<tr>
-  <td>Can occur on a single-core CPU.</td>
-  <td>Requires multiple processing units/cores for simultaneous execution.</td>
-</tr>
-</table>
-
-<h4>Interprocess Communication (IPC)</h4>
-<p><b>IPC</b> allows two or more processes to communicate and exchange data.</p>
-
-<table>
-<tr><th>Shared Memory</th><th>Message Passing</th></tr>
-<tr>
-  <td>Processes communicate through a common memory area.</td>
-  <td>Processes communicate by sending and receiving messages.</td>
-</tr>
-<tr>
-  <td>Fast after setup; processes must coordinate access.</td>
-  <td>Structured communication; message handling adds overhead.</td>
-</tr>
-</table>
-
-<p><b>Producer–Consumer:</b> Producer creates data and places it in a shared buffer; consumer takes data from the buffer and uses it. The buffer is temporary storage between them.</p>
-
-<p><b>Blocking send/receive:</b> Sender or receiver waits until the operation can complete. <b>Nonblocking send/receive:</b> Operation returns without waiting for completion or a message.</p>
-
-</div>
-
-<div class="topic">
-
-<h3>Chapter 4 — CPU Scheduling</h3>
-
-<h4>CPU Scheduling</h4>
-<p>CPU scheduling is the OS function that selects a process from the <b>ready queue</b> and allocates the CPU to it.</p>
-
-<h4>CPU–I/O Burst Cycle</h4>
-<p>Execution alternates between a <b>CPU burst</b> (using the CPU to execute instructions) and an <b>I/O burst/wait</b> (waiting for an input/output operation).</p>
-
-<h4>Preemptive vs Non-preemptive Scheduling</h4>
-<table>
-<tr><th>Preemptive</th><th>Non-preemptive</th></tr>
-<tr>
-  <td>OS can interrupt a running process and allocate CPU to another process.</td>
-  <td>Process keeps the CPU until it terminates or moves to waiting.</td>
-</tr>
-<tr>
-  <td>Supports time-sharing and priority interruption.</td>
-  <td>OS does not forcibly take CPU away.</td>
-</tr>
-</table>
-
-<h4>Dispatcher</h4>
-<p>The dispatcher gives CPU control to the process selected by the CPU scheduler. Its tasks include context switching, switching to user mode, and jumping to the correct program location.</p>
-
-<h4>Scheduling Criteria and Formulas</h4>
-<ul>
-  <li><b>Arrival Time (AT):</b> Time a process arrives in the ready queue.</li>
-  <li><b>Burst Time (BT):</b> Total CPU time required.</li>
-  <li><b>Completion Time (CT):</b> Time a process finishes.</li>
-</ul>
-
-<span class="formula">Turnaround Time (TAT) = CT − AT</span>
-<span class="formula">Waiting Time (WT) = TAT − BT</span>
-<span class="formula">Response Time (RT) = First CPU Start Time − AT</span>
-<span class="formula">Average = Sum of all process values ÷ Number of processes</span>
-<span class="formula">CPU Utilization = (CPU Busy Time ÷ Total Time) × 100%</span>
-<span class="formula">Throughput = Number of completed processes ÷ Total Time</span>
-
-<ul>
-  <li>CPU utilization — maximize.</li>
-  <li>Throughput — maximize.</li>
-  <li>Turnaround time — minimize.</li>
-  <li>Waiting time — minimize.</li>
-  <li>Response time — minimize.</li>
-</ul>
-
-<h4>Scheduling Algorithms</h4>
-
-<p><b>FCFS — First-Come, First-Served</b></p>
-<ul>
-  <li>Processes execute in arrival order.</li>
-  <li>Simple and easy to implement; usually non-preemptive.</li>
-  <li><b>Convoy Effect:</b> Several short processes wait behind one long process, reducing CPU and device utilization.</li>
-</ul>
-
-<p><b>SJF — Shortest-Job-First</b></p>
-<ul>
-  <li>Process with the shortest CPU burst executes first.</li>
-  <li>Can reduce average waiting time.</li>
-  <li>Can be preemptive or non-preemptive.</li>
-  <li><b>SRTF:</b> Preemptive SJF; process with the shortest remaining time gets the CPU.</li>
-</ul>
-
-<p><b>Priority Scheduling</b></p>
-<ul>
-  <li>CPU is allocated to the process with the highest priority.</li>
-  <li>Can be preemptive or non-preemptive.</li>
-  <li><b>Starvation:</b> Low-priority process may wait for a very long time.</li>
-  <li><b>Aging:</b> Gradually increases priority of waiting processes to prevent starvation.</li>
-</ul>
-
-<p><b>Round Robin (RR)</b></p>
-<ul>
-  <li>Designed for time-sharing systems.</li>
-  <li>Each process receives a small CPU time called a <b>time quantum</b>.</li>
-  <li>Ready queue is treated as a circular queue.</li>
-  <li>If unfinished when its quantum expires, the process is preempted and moved to the end of the queue.</li>
-  <li>Provides fair CPU sharing and avoids starvation.</li>
-</ul>
-
-<h4>Quick Method for Scheduling Problems</h4>
-<ol>
-  <li>Write process, arrival time, and burst time.</li>
-  <li>Apply the algorithm to decide execution order.</li>
-  <li>Draw the Gantt chart with start and finish times.</li>
-  <li>Find CT for each process.</li>
-  <li>Calculate TAT = CT − AT.</li>
-  <li>Calculate WT = TAT − BT.</li>
-  <li>Calculate averages by dividing the total by number of processes.</li>
-</ol>
-
-</div>
-</section>
-
-
-<!-- ================================= -->
-<!-- QUIZ -->
-<!-- ================================= -->
-
-<section id="quiz">
-
-<h2>2. Quiz Answers</h2>
-
-<div class="intro">
-  Fill-in-the-blank answers are listed in question-number order, followed by the direct questions.
-</div>
-
-<h3>Part A — Fill in the Blanks</h3>
-
-<div class="answer">
-<p class="question">1. A process is basically a program in ______.</p>
-Execution.
-</div>
-
-<div class="answer">
-<p class="question">2. The smallest unit of CPU execution within a process.</p>
-Thread.
-</div>
-
-<div class="answer">
-<p class="question">3. Processes waiting for CPU time are stored in the ______ queue.</p>
-Ready queue.
-</div>
-
-<div class="answer">
-<p class="question">4. Saving the state of one process and loading another is called ______.</p>
-Context switch.
-</div>
-
-<div class="answer">
-<p class="question">5. In Round-Robin scheduling, each process receives a small unit of CPU time called a ______.</p>
-Time quantum (time slice).
-</div>
-
-<div class="answer">
-<p class="question">6. CPU scheduling determines which process from the ______ queue should be allocated the CPU.</p>
-Ready queue.
-</div>
-
-<div class="answer">
-<p class="question">7. In ______ scheduling, the process that arrives first is executed first.</p>
-FCFS (First-Come, First-Served).
-</div>
-
-<div class="answer">
-<p class="question">8. A temporary storage area used by producer and consumer is called a ______.</p>
-Buffer.
-</div>
-
-<div class="answer">
-<p class="question">9. The five major process states are New, Ready, Running, Waiting, and ______.</p>
-Terminated.
-</div>
-
-<div class="answer">
-<p class="question">10. The ______ section stores function parameters, local variables, and function calls.</p>
-Stack.
-</div>
-
-<div class="answer">
-<p class="question">11. The two operating modes are User Mode and ______ Mode.</p>
-Kernel Mode.
-</div>
-
-<div class="answer">
-<p class="question">12. The two main types of computer-system architecture are single-processor and ______ systems.</p>
-Multiprocessor.
-</div>
-
-<div class="answer">
-<p class="question">13. The core part of an OS that manages CPU, memory, and hardware devices is the ______.</p>
-Kernel.
-</div>
-
-<div class="answer">
-<p class="question">14. An OS acts as an intermediary between the user and computer ______.</p>
-Hardware.
-</div>
-
-<div class="answer">
-<p class="question">15. A signal that informs the CPU that an event requires attention is an ______.</p>
-Interrupt.
-</div>
-
-<div class="answer">
-<p class="question">16. The two main user interfaces are CLI and ______ User Interface (GUI).</p>
-Graphical.
-</div>
-
-<div class="answer">
-<p class="question">17. API stands for ______.</p>
-Application Programming Interface.
-</div>
-
-<div class="answer">
-<p class="question">18. System-call categories include process control, file management, device management, information maintenance, communications, and ______.</p>
-Protection.
-</div>
-
-<div class="answer">
-<p class="question">19. Software components that combine object files and libraries into one executable file are called ______.</p>
-Linkers.
-</div>
-
-<div class="answer">
-<p class="question">20. The OS technique in which several programs are kept in memory at the same time is ______.</p>
-Multiprogramming.
-</div>
-
-<div class="answer">
-<p class="question">21. ______ allows multiple tasks to run seemingly at the same time by rapidly switching CPU time.</p>
-Multitasking.
-</div>
-
-<div class="answer">
-<p class="question">22. Technology that allows one physical computer to run multiple virtual computers or OSs is ______.</p>
-Virtualization.
-</div>
-
-<div class="answer">
-<p class="question">23. The ______ effect occurs when short processes wait behind one long CPU-bound process.</p>
-Convoy effect.
-</div>
-
-
-<h3>Part B — Direct Questions</h3>
-
-<div class="answer">
-<p class="question">1. What is a Process Control Block (PCB), and what is its purpose?</p>
-A PCB is a data structure that stores information about a process. It helps the OS manage and resume the process.
-</div>
-
-<div class="answer">
-<p class="question">2. Difference between preemptive and non-preemptive scheduling.</p>
-Preemptive: OS can interrupt a running process. Non-preemptive: process keeps the CPU until it terminates or waits for I/O.
-</div>
-
-<div class="answer">
-<p class="question">3. Differentiate between API and ABI.</p>
-API defines how source code accesses functions and services. ABI defines low-level binary rules for compiled programs to interact with the OS or other software.
-</div>
-
-<div class="answer">
-<p class="question">4. What is the Convoy Effect in FCFS scheduling?</p>
-Several short processes wait behind one long process, reducing CPU and device utilization.
-</div>
-
-<div class="answer">
-<p class="question">5. What is IPC? Mention the two fundamental IPC models.</p>
-IPC allows processes to communicate and exchange data. The two models are shared memory and message passing.
-</div>
-
-<div class="answer">
-<p class="question">6. Define CPU scheduling criteria.</p>
-<ul>
-  <li><b>CPU Utilization:</b> Percentage of time the CPU is busy.</li>
-  <li><b>Throughput:</b> Processes completed per unit of time.</li>
-  <li><b>Turnaround Time:</b> Total time from arrival to completion.</li>
-  <li><b>Waiting Time:</b> Time spent waiting in the ready queue.</li>
-  <li><b>Response Time:</b> Time from arrival until the process first gets the CPU.</li>
-</ul>
-</div>
-
-</section>
-
-
-<!-- ================================= -->
-<!-- OLD EXAMS -->
-<!-- ================================= -->
-
-<section id="old-exams">
-
-<h2>3. Old Exam Answers</h2>
-
-<div class="intro">
-  Answers are prepared from the lecture chapters. Handwritten answers on the old exam papers are not used as the answer source.
-</div>
-
-<h3>Old Exam 1 — Midterm (2024)</h3>
-
-<div class="answer">
-<p class="question">1. Define the Operating System and list its goals.</p>
-An OS is software that acts as an intermediary between the user and computer hardware. Goals: execute user programs, make the computer convenient to use, and use hardware efficiently.
-</div>
-
-<div class="answer">
-<p class="question">2. List any three advantages of multiprocessor systems.</p>
-Increased throughput, economy of scale through shared resources, and increased reliability.
-</div>
-
-<div class="answer">
-<p class="question">3. List any four OS services that provide functions helpful to the user.</p>
-User interface, program execution, I/O operations, and file-system manipulation.
-</div>
-
-<div class="answer">
-<p class="question">4. List and describe process states from creation to termination.</p>
-<ol>
-  <li><b>New:</b> Process is being created.</li>
-  <li><b>Ready:</b> Waiting for CPU.</li>
-  <li><b>Running:</b> Being executed by CPU.</li>
-  <li><b>Waiting:</b> Waiting for an event or I/O.</li>
-  <li><b>Terminated:</b> Execution has finished.</li>
-</ol>
-</div>
-
-<div class="answer">
-<p class="question">5. Describe job queue, ready queue, and device (I/O) queue.</p>
-Job queue: all processes in the system. Ready queue: processes in memory waiting for CPU. Device queue: processes waiting for a particular I/O device.
-</div>
-
-<div class="answer">
-<p class="question">6. Define threads and list their benefits.</p>
-A thread is the smallest unit of CPU execution within a process. Benefits: responsiveness, resource sharing, economy, and scalability.
-</div>
-
-<div class="answer">
-<p class="question">7. Differentiate between concurrency and parallelism with examples.</p>
-Concurrency means tasks make progress in overlapping periods, often by CPU switching. Parallelism means tasks execute simultaneously on different cores. Switching between a browser and music player is concurrency; two cores executing separate tasks simultaneously is parallelism.
-</div>
-
-<div class="answer">
-<p class="question">8. What are the two IPC models? Give strengths and weaknesses.</p>
-<ul>
-  <li><b>Shared memory:</b> Processes exchange data through common memory. Strength: fast data exchange. Weakness: processes must coordinate access.</li>
-  <li><b>Message passing:</b> Processes send and receive messages. Strength: structured communication without shared memory. Weakness: message handling adds overhead.</li>
-</ul>
-</div>
-
-
-<h3>Old Exam 2 — Midterm (2022)</h3>
-
-<h4>Part One — Fill in the Blanks</h4>
-
-<div class="answer">
-<p class="question">1. ______ provides a system-call interface linking to system calls made available by the OS.</p>
-API (Application Programming Interface).
-</div>
-
-<div class="answer">
-<p class="question">2. Multiple command interpreters are known as ______.</p>
-Shells.
-</div>
-
-<div class="answer">
-<p class="question">3. Software frameworks that provide additional services to application developers.</p>
-Middleware.
-</div>
-
-<div class="answer">
-<p class="question">4. A process finishes its final statement and asks the OS to delete it using the exit system call.</p>
-Process termination.
-</div>
-
-<div class="answer">
-<p class="question">5. The CPU switches from one process to another.</p>
-Context switch.
-</div>
-
-<div class="answer">
-<p class="question">6. A process that holds no active components associated with an application.</p>
-Empty process.
-</div>
-
-<div class="answer">
-<p class="question">7. The component that executes instructions and has registers for storing data locally.</p>
-Core.
-</div>
-
-<div class="answer">
-<p class="question">8. Technology that abstracts one computer's hardware into several execution environments.</p>
-Virtualization.
-</div>
-
-<div class="answer">
-<p class="question">9. The interface between a process and an operating system is provided by ______.</p>
-System calls.
-</div>
-
-
-<h4>Part Two — Direct Questions</h4>
-
-<div class="answer">
-<p class="question">1. Explain dual-mode operation.</p>
-Dual-mode operation protects the system using User Mode and Kernel Mode. User Mode runs applications with limited privileges. Kernel Mode allows the OS to execute privileged instructions and access hardware.
-</div>
-
-<div class="answer">
-<p class="question">2. List and explain three resource-management functions in an OS.</p>
-Process management creates, terminates, and schedules processes. Memory management allocates and frees RAM. File management creates, deletes, organizes, and controls access to files.
-</div>
-
-<div class="answer">
-<p class="question">3. Discuss five operating-system services.</p>
-User interface, program execution, I/O operations, file-system manipulation, and communications.
-</div>
-
-<div class="answer">
-<p class="question">4. Describe user interfaces.</p>
-CLI allows users to type commands. GUI allows users to interact through windows, icons, and menus. Other interfaces include touch-screen and batch.
-</div>
-
-<div class="answer">
-<p class="question">5. What is a system call? List five system-call categories.</p>
-A system call is a programmatic request for an OS kernel service. Categories: process control, file management, device management, information maintenance, and communications. The sixth category is protection.
-</div>
-
-<div class="answer">
-<p class="question">6. Differentiate between blocking send and nonblocking send.</p>
-Blocking send waits until the message can be sent or the operation completes. Nonblocking send returns immediately without waiting for completion.
-</div>
-
-<div class="answer">
-<p class="question">7. Discuss the five different process states.</p>
-New: being created. Ready: waiting for CPU. Running: executing. Waiting: waiting for an event or I/O. Terminated: finished execution.
-</div>
-
-</section>
-
-</main>
-
-<footer>
-  Operating Systems · Exam Revision Notes
-</footer>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Operating Systems — Exam Revision</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- Navigation selection -->
+    <input
+      class="tab-radio"
+      type="radio"
+      name="revision-tab"
+      id="tab-chapters"
+      checked
+    />
+    <input class="tab-radio" type="radio" name="revision-tab" id="tab-quiz" />
+    <input
+      class="tab-radio"
+      type="radio"
+      name="revision-tab"
+      id="tab-old-exams"
+    />
+
+    <!-- Fixed navigation -->
+    <nav>
+      <label for="tab-chapters">Chapters</label>
+      <label for="tab-quiz">Quiz</label>
+      <label for="tab-old-exams">Old exams</label>
+    </nav>
+
+    <header>
+      <h1>Operating Systems</h1>
+      <p>Full Exam Revision · Chapters 1–4 · Quiz · Old Exams</p>
+    </header>
+
+    <main>
+      <!-- ================================= -->
+      <!-- CHAPTERS -->
+      <!-- ================================= -->
+
+      <section id="chapters">
+        <h2>1. Chapters Revision</h2>
+
+        <div class="intro">
+          <b>Study focus:</b> Learn the definitions, comparisons, process
+          states, system calls, IPC models, CPU scheduling algorithms, and
+          formulas below. Notes follow the four lecture chapters.
+        </div>
+
+        <div class="topic">
+          <h3>Chapter 1 — Introduction to Operating Systems</h3>
+
+          <h4>Operating System (OS)</h4>
+          <p>
+            An OS is software that acts as an intermediary between the user and
+            computer hardware.
+          </p>
+
+          <h4>Goals of an OS</h4>
+          <ul>
+            <li>
+              Execute user programs and make solving user problems easier.
+            </li>
+            <li>Make the computer system convenient to use.</li>
+            <li>Use computer hardware efficiently.</li>
+          </ul>
+
+          <h4>Main OS Components</h4>
+          <ul>
+            <li>
+              <b>Kernel:</b> Core part of the OS; manages system resources.
+            </li>
+            <li>
+              <b>System programs:</b> Utilities supplied with the OS, e.g.
+              Command Prompt and File Explorer.
+            </li>
+            <li>
+              <b>Application programs:</b> Programs for user tasks, e.g. Word
+              and web browsers.
+            </li>
+            <li>
+              <b>Middleware:</b> Software frameworks that provide additional
+              services to application developers.
+            </li>
+          </ul>
+
+          <h4>Computer-System Components</h4>
+          <ul>
+            <li><b>Hardware:</b> CPU, memory, and I/O devices.</li>
+            <li>
+              <b>Operating system:</b> Controls and coordinates hardware use.
+            </li>
+            <li>
+              <b>Application programs:</b> Use system resources to solve user
+              problems.
+            </li>
+            <li><b>Users:</b> People, machines, or other computers.</li>
+          </ul>
+
+          <h4>Computer-System Organization</h4>
+          <p>
+            CPU executes instructions; RAM stores currently used programs and
+            data; I/O devices provide input and output; the system bus connects
+            components.
+          </p>
+
+          <h4>Interrupts and I/O</h4>
+          <p>
+            An <b>interrupt</b> is a signal informing the CPU that an event
+            requires attention, such as I/O completion or keyboard input.
+          </p>
+          <ul>
+            <li>
+              <b>Device driver:</b> Software that lets the OS communicate with a
+              hardware device.
+            </li>
+            <li>
+              <b>Device controller:</b> Hardware that manages operations for a
+              specific device.
+            </li>
+            <li>
+              <b>Nonmaskable interrupt:</b> Cannot normally be disabled; used
+              for serious events.
+            </li>
+            <li>
+              <b>Maskable interrupt:</b> Can temporarily be disabled by the CPU.
+            </li>
+          </ul>
+
+          <h4>Storage Structure</h4>
+          <ul>
+            <li>
+              <b>RAM:</b> Temporary, volatile memory; loses contents when power
+              is off.
+            </li>
+            <li>
+              <b>Secondary storage:</b> Keeps data without power; examples: HDD
+              and SSD.
+            </li>
+            <li>
+              <b>HDD:</b> Magnetic disks with moving parts; generally slower.
+            </li>
+            <li>
+              <b>SSD:</b> Flash memory with no moving parts; generally faster.
+            </li>
+            <li>
+              <b>Cache:</b> Small, high-speed memory storing frequently used
+              data.
+            </li>
+            <li>
+              <b>Registers:</b> Very small, very fast storage locations inside
+              the CPU.
+            </li>
+          </ul>
+
+          <h4>Computer-System Architecture</h4>
+          <ul>
+            <li><b>Single-processor system:</b> Has one main CPU.</li>
+            <li>
+              <b>Multiprocessor system:</b> Has two or more processors working
+              together; can improve performance and reliability.
+            </li>
+            <li>
+              <b>Clustered system:</b> Two or more independent computers
+              connected to work together, often sharing storage.
+            </li>
+          </ul>
+
+          <h4>Multiprogramming vs Multitasking</h4>
+          <table>
+            <tr>
+              <th>Multiprogramming</th>
+              <th>Multitasking</th>
+            </tr>
+            <tr>
+              <td>Several programs are kept in memory at the same time.</td>
+              <td>
+                Tasks appear to run together by rapidly switching CPU time.
+              </td>
+            </tr>
+            <tr>
+              <td>When one waits for I/O, the CPU runs another.</td>
+              <td>Each task receives a small amount of CPU time.</td>
+            </tr>
+            <tr>
+              <td>Goal: increase CPU utilization.</td>
+              <td>Goal: responsive use of multiple applications.</td>
+            </tr>
+          </table>
+
+          <h4>Dual-Mode Operation</h4>
+          <table>
+            <tr>
+              <th>User Mode</th>
+              <th>Kernel Mode</th>
+            </tr>
+            <tr>
+              <td>Application programs run here.</td>
+              <td>OS core performs privileged operations here.</td>
+            </tr>
+            <tr>
+              <td>Limited access to system resources.</td>
+              <td>Access to hardware and important resources.</td>
+            </tr>
+            <tr>
+              <td>Cannot execute privileged instructions.</td>
+              <td>Can execute privileged instructions.</td>
+            </tr>
+          </table>
+
+          <p>
+            <b>Timer:</b> A hardware mechanism that prevents a process from
+            using the CPU for too long without interruption.
+          </p>
+
+          <h4>Resource Management</h4>
+          <ul>
+            <li>
+              <b>Process management:</b> Creates, terminates, and schedules
+              processes.
+            </li>
+            <li><b>Memory management:</b> Tracks, allocates, and frees RAM.</li>
+            <li>
+              <b>File management:</b> Creates, deletes, organizes, and controls
+              access to files.
+            </li>
+            <li>
+              <b>Mass-storage management:</b> Manages storage allocation, free
+              space, and disk scheduling.
+            </li>
+            <li>
+              <b>Cache management:</b> Stores frequently used data for faster
+              access.
+            </li>
+            <li>
+              <b>I/O management:</b> Controls devices, drivers, data transfers,
+              and interrupts.
+            </li>
+          </ul>
+        </div>
+
+        <div class="topic">
+          <h3>Chapter 2 — Operating-System Structures</h3>
+
+          <h4>Operating-System Services</h4>
+          <p>
+            OS services are functions provided to help users and application
+            programs use computer hardware efficiently and safely.
+          </p>
+
+          <p><b>Services that help users:</b></p>
+          <ol>
+            <li>
+              User interface — allows users to interact with the computer.
+            </li>
+            <li>Program execution — loads, runs, and ends a program.</li>
+            <li>I/O operations — performs input and output.</li>
+            <li>
+              File-system manipulation — creates, deletes, reads, writes, and
+              searches files/directories.
+            </li>
+            <li>Communications — allows processes to exchange information.</li>
+            <li>Error detection — detects and responds to system errors.</li>
+          </ol>
+
+          <p>
+            <b>Services for efficient system operation:</b> Resource allocation
+            (distributes CPU, memory, storage, and I/O); logging/accounting
+            (records resource usage); protection and security (controls access
+            and protects resources).
+          </p>
+
+          <h4>User Interfaces</h4>
+          <ul>
+            <li><b>CLI:</b> Command-Line Interface; users type commands.</li>
+            <li>
+              <b>GUI:</b> Graphical User Interface; users interact through
+              windows, icons, and menus.
+            </li>
+            <li>Other interfaces include touch-screen and batch.</li>
+          </ul>
+
+          <h4>System Calls</h4>
+          <p>
+            A <b>system call</b> is the programmatic way a running program
+            requests a service from the OS kernel. Programs commonly use an API
+            to access OS services instead of calling system calls directly.
+          </p>
+
+          <h4>Six Categories of System Calls</h4>
+          <ol>
+            <li>Process control</li>
+            <li>File management</li>
+            <li>Device management</li>
+            <li>Information maintenance</li>
+            <li>Communications</li>
+            <li>Protection</li>
+          </ol>
+
+          <h4>API vs ABI</h4>
+          <table>
+            <tr>
+              <th>API</th>
+              <th>ABI</th>
+            </tr>
+            <tr>
+              <td>Application Programming Interface.</td>
+              <td>Application Binary Interface.</td>
+            </tr>
+            <tr>
+              <td>Defines how source code uses functions and services.</td>
+              <td>
+                Defines low-level binary rules for compiled programs to work
+                with the OS or other software.
+              </td>
+            </tr>
+            <tr>
+              <td>Mainly used by programmers during software development.</td>
+              <td>Applies when compiled programs interact at binary level.</td>
+            </tr>
+          </table>
+
+          <h4>System Services / Utilities</h4>
+          <p>
+            System utilities provide a convenient environment for program
+            development and execution. Examples include file-management tools,
+            status tools, file-modification tools, programming-language support,
+            program loading/execution, communications, and background services.
+          </p>
+
+          <h4>Linker and Loader</h4>
+          <ul>
+            <li>
+              <b>Linker:</b> Combines object files and libraries into one
+              executable file.
+            </li>
+            <li>
+              <b>Loader:</b> Loads an executable program into memory for
+              execution.
+            </li>
+          </ul>
+
+          <h4>Operating-System Structures</h4>
+          <ul>
+            <li>
+              <b>Monolithic:</b> Most OS services run together in one large
+              kernel.
+            </li>
+            <li>
+              <b>Layered:</b> OS is organized into layers; each uses services of
+              the layer below.
+            </li>
+            <li>
+              <b>Microkernel:</b> Keeps essential functions in the kernel; other
+              services run outside it.
+            </li>
+            <li>
+              <b>Modular:</b> Uses separate modules that can be added to or
+              removed from the kernel.
+            </li>
+            <li><b>Hybrid:</b> Combines features of different structures.</li>
+          </ul>
+
+          <p>
+            <b>Virtualization:</b> Technology that allows one physical computer
+            to run multiple virtual computers or operating systems.
+          </p>
+        </div>
+
+        <div class="topic">
+          <h3>Chapter 3 — Processes</h3>
+
+          <h4>Process</h4>
+          <p>
+            A <b>process</b> is a program in execution. A program is passive; a
+            process is active.
+          </p>
+
+          <h4>Five Major Process States</h4>
+          <table>
+            <tr>
+              <th>State</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>New</td>
+              <td>Process is being created.</td>
+            </tr>
+            <tr>
+              <td>Ready</td>
+              <td>Prepared to run and waiting for CPU.</td>
+            </tr>
+            <tr>
+              <td>Running</td>
+              <td>CPU is executing the process.</td>
+            </tr>
+            <tr>
+              <td>Waiting / Blocked</td>
+              <td>Waiting for an event or I/O operation.</td>
+            </tr>
+            <tr>
+              <td>Terminated</td>
+              <td>Process has finished or has been stopped.</td>
+            </tr>
+          </table>
+
+          <h4>Process Control Block (PCB)</h4>
+          <p>
+            A <b>PCB</b> is a data structure that stores information about a
+            process and helps the OS manage and resume it. It typically contains
+            process state, process ID, program counter, CPU registers,
+            scheduling information, memory information, and I/O status.
+          </p>
+
+          <h4>Process Scheduling Queues</h4>
+          <ul>
+            <li><b>Job queue:</b> All processes in the system.</li>
+            <li>
+              <b>Ready queue:</b> Processes in memory ready and waiting for CPU
+              time.
+            </li>
+            <li>
+              <b>Device / I/O queue:</b> Processes waiting for a particular I/O
+              device.
+            </li>
+          </ul>
+
+          <h4>CPU Scheduler and Context Switch</h4>
+          <p>
+            <b>CPU scheduler:</b> Selects a process from the ready queue to
+            receive the CPU.
+          </p>
+          <p>
+            <b>Context switch:</b> The OS saves the current process state in its
+            PCB and loads another process state from its PCB.
+          </p>
+
+          <h4>Threads</h4>
+          <p>
+            A <b>thread</b> is the smallest unit of CPU execution within a
+            process. Benefits of multithreading:
+            <b>responsiveness, resource sharing, economy, and scalability.</b>
+          </p>
+
+          <h4>Process Creation and Termination</h4>
+          <ul>
+            <li>A parent process can create child processes.</li>
+            <li>
+              Parent and child may execute concurrently, or the parent may wait
+              for the child to finish.
+            </li>
+            <li>Processes may share all, some, or none of their resources.</li>
+            <li>
+              A process terminates when it finishes or is stopped by the OS.
+            </li>
+          </ul>
+
+          <h4>Concurrency vs Parallelism</h4>
+          <table>
+            <tr>
+              <th>Concurrency</th>
+              <th>Parallelism</th>
+            </tr>
+            <tr>
+              <td>
+                Tasks make progress in overlapping periods, often by switching
+                between them.
+              </td>
+              <td>
+                Tasks execute at the same time on different CPU
+                cores/processors.
+              </td>
+            </tr>
+            <tr>
+              <td>Can occur on a single-core CPU.</td>
+              <td>
+                Requires multiple processing units/cores for simultaneous
+                execution.
+              </td>
+            </tr>
+          </table>
+
+          <h4>Interprocess Communication (IPC)</h4>
+          <p>
+            <b>IPC</b> allows two or more processes to communicate and exchange
+            data.
+          </p>
+
+          <table>
+            <tr>
+              <th>Shared Memory</th>
+              <th>Message Passing</th>
+            </tr>
+            <tr>
+              <td>Processes communicate through a common memory area.</td>
+              <td>Processes communicate by sending and receiving messages.</td>
+            </tr>
+            <tr>
+              <td>Fast after setup; processes must coordinate access.</td>
+              <td>Structured communication; message handling adds overhead.</td>
+            </tr>
+          </table>
+
+          <p>
+            <b>Producer–Consumer:</b> Producer creates data and places it in a
+            shared buffer; consumer takes data from the buffer and uses it. The
+            buffer is temporary storage between them.
+          </p>
+
+          <p>
+            <b>Blocking send/receive:</b> Sender or receiver waits until the
+            operation can complete. <b>Nonblocking send/receive:</b> Operation
+            returns without waiting for completion or a message.
+          </p>
+        </div>
+
+        <div class="topic">
+          <h3>Chapter 4 — CPU Scheduling</h3>
+
+          <h4>CPU Scheduling</h4>
+          <p>
+            CPU scheduling is the OS function that selects a process from the
+            <b>ready queue</b> and allocates the CPU to it.
+          </p>
+
+          <h4>CPU–I/O Burst Cycle</h4>
+          <p>
+            Execution alternates between a <b>CPU burst</b> (using the CPU to
+            execute instructions) and an <b>I/O burst/wait</b> (waiting for an
+            input/output operation).
+          </p>
+
+          <h4>Preemptive vs Non-preemptive Scheduling</h4>
+          <table>
+            <tr>
+              <th>Preemptive</th>
+              <th>Non-preemptive</th>
+            </tr>
+            <tr>
+              <td>
+                OS can interrupt a running process and allocate CPU to another
+                process.
+              </td>
+              <td>
+                Process keeps the CPU until it terminates or moves to waiting.
+              </td>
+            </tr>
+            <tr>
+              <td>Supports time-sharing and priority interruption.</td>
+              <td>OS does not forcibly take CPU away.</td>
+            </tr>
+          </table>
+
+          <h4>Dispatcher</h4>
+          <p>
+            The dispatcher gives CPU control to the process selected by the CPU
+            scheduler. Its tasks include context switching, switching to user
+            mode, and jumping to the correct program location.
+          </p>
+
+          <h4>Scheduling Criteria and Formulas</h4>
+          <ul>
+            <li>
+              <b>Arrival Time (AT):</b> Time a process arrives in the ready
+              queue.
+            </li>
+            <li><b>Burst Time (BT):</b> Total CPU time required.</li>
+            <li><b>Completion Time (CT):</b> Time a process finishes.</li>
+          </ul>
+
+          <span class="formula">Turnaround Time (TAT) = CT − AT</span>
+          <span class="formula">Waiting Time (WT) = TAT − BT</span>
+          <span class="formula"
+            >Response Time (RT) = First CPU Start Time − AT</span
+          >
+          <span class="formula"
+            >Average = Sum of all process values ÷ Number of processes</span
+          >
+          <span class="formula"
+            >CPU Utilization = (CPU Busy Time ÷ Total Time) × 100%</span
+          >
+          <span class="formula"
+            >Throughput = Number of completed processes ÷ Total Time</span
+          >
+
+          <ul>
+            <li>CPU utilization — maximize.</li>
+            <li>Throughput — maximize.</li>
+            <li>Turnaround time — minimize.</li>
+            <li>Waiting time — minimize.</li>
+            <li>Response time — minimize.</li>
+          </ul>
+
+          <h4>Scheduling Algorithms</h4>
+
+          <p><b>FCFS — First-Come, First-Served</b></p>
+          <ul>
+            <li>Processes execute in arrival order.</li>
+            <li>Simple and easy to implement; usually non-preemptive.</li>
+            <li>
+              <b>Convoy Effect:</b> Several short processes wait behind one long
+              process, reducing CPU and device utilization.
+            </li>
+          </ul>
+
+          <p><b>SJF — Shortest-Job-First</b></p>
+          <ul>
+            <li>Process with the shortest CPU burst executes first.</li>
+            <li>Can reduce average waiting time.</li>
+            <li>Can be preemptive or non-preemptive.</li>
+            <li>
+              <b>SRTF:</b> Preemptive SJF; process with the shortest remaining
+              time gets the CPU.
+            </li>
+          </ul>
+
+          <p><b>Priority Scheduling</b></p>
+          <ul>
+            <li>CPU is allocated to the process with the highest priority.</li>
+            <li>Can be preemptive or non-preemptive.</li>
+            <li>
+              <b>Starvation:</b> Low-priority process may wait for a very long
+              time.
+            </li>
+            <li>
+              <b>Aging:</b> Gradually increases priority of waiting processes to
+              prevent starvation.
+            </li>
+          </ul>
+
+          <p><b>Round Robin (RR)</b></p>
+          <ul>
+            <li>Designed for time-sharing systems.</li>
+            <li>
+              Each process receives a small CPU time called a
+              <b>time quantum</b>.
+            </li>
+            <li>Ready queue is treated as a circular queue.</li>
+            <li>
+              If unfinished when its quantum expires, the process is preempted
+              and moved to the end of the queue.
+            </li>
+            <li>Provides fair CPU sharing and avoids starvation.</li>
+          </ul>
+
+          <h4>Quick Method for Scheduling Problems</h4>
+          <ol>
+            <li>Write process, arrival time, and burst time.</li>
+            <li>Apply the algorithm to decide execution order.</li>
+            <li>Draw the Gantt chart with start and finish times.</li>
+            <li>Find CT for each process.</li>
+            <li>Calculate TAT = CT − AT.</li>
+            <li>Calculate WT = TAT − BT.</li>
+            <li>
+              Calculate averages by dividing the total by number of processes.
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ================================= -->
+      <!-- QUIZ -->
+      <!-- ================================= -->
+
+      <section id="quiz">
+        <h2>2. Quiz Answers</h2>
+
+        <div class="intro">
+          Fill-in-the-blank answers are listed in question-number order,
+          followed by the direct questions.
+        </div>
+
+        <h3>Part A — Fill in the Blanks</h3>
+
+        <div class="answer">
+          <p class="question">1. A process is basically a program in ______.</p>
+          Execution.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            2. The smallest unit of CPU execution within a process.
+          </p>
+          Thread.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            3. Processes waiting for CPU time are stored in the ______ queue.
+          </p>
+          Ready queue.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            4. Saving the state of one process and loading another is called
+            ______.
+          </p>
+          Context switch.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            5. In Round-Robin scheduling, each process receives a small unit of
+            CPU time called a ______.
+          </p>
+          Time quantum (time slice).
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            6. CPU scheduling determines which process from the ______ queue
+            should be allocated the CPU.
+          </p>
+          Ready queue.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            7. In ______ scheduling, the process that arrives first is executed
+            first.
+          </p>
+          FCFS (First-Come, First-Served).
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            8. A temporary storage area used by producer and consumer is called
+            a ______.
+          </p>
+          Buffer.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            9. The five major process states are New, Ready, Running, Waiting,
+            and ______.
+          </p>
+          Terminated.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            10. The ______ section stores function parameters, local variables,
+            and function calls.
+          </p>
+          Stack.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            11. The two operating modes are User Mode and ______ Mode.
+          </p>
+          Kernel Mode.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            12. The two main types of computer-system architecture are
+            single-processor and ______ systems.
+          </p>
+          Multiprocessor.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            13. The core part of an OS that manages CPU, memory, and hardware
+            devices is the ______.
+          </p>
+          Kernel.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            14. An OS acts as an intermediary between the user and computer
+            ______.
+          </p>
+          Hardware.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            15. A signal that informs the CPU that an event requires attention
+            is an ______.
+          </p>
+          Interrupt.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            16. The two main user interfaces are CLI and ______ User Interface
+            (GUI).
+          </p>
+          Graphical.
+        </div>
+
+        <div class="answer">
+          <p class="question">17. API stands for ______.</p>
+          Application Programming Interface.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            18. System-call categories include process control, file management,
+            device management, information maintenance, communications, and
+            ______.
+          </p>
+          Protection.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            19. Software components that combine object files and libraries into
+            one executable file are called ______.
+          </p>
+          Linkers.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            20. The OS technique in which several programs are kept in memory at
+            the same time is ______.
+          </p>
+          Multiprogramming.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            21. ______ allows multiple tasks to run seemingly at the same time
+            by rapidly switching CPU time.
+          </p>
+          Multitasking.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            22. Technology that allows one physical computer to run multiple
+            virtual computers or OSs is ______.
+          </p>
+          Virtualization.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            23. The ______ effect occurs when short processes wait behind one
+            long CPU-bound process.
+          </p>
+          Convoy effect.
+        </div>
+
+        <h3>Part B — Direct Questions</h3>
+
+        <div class="answer">
+          <p class="question">
+            1. What is a Process Control Block (PCB), and what is its purpose?
+          </p>
+          A PCB is a data structure that stores information about a process. It
+          helps the OS manage and resume the process.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            2. Difference between preemptive and non-preemptive scheduling.
+          </p>
+          Preemptive: OS can interrupt a running process. Non-preemptive:
+          process keeps the CPU until it terminates or waits for I/O.
+        </div>
+
+        <div class="answer">
+          <p class="question">3. Differentiate between API and ABI.</p>
+          API defines how source code accesses functions and services. ABI
+          defines low-level binary rules for compiled programs to interact with
+          the OS or other software.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            4. What is the Convoy Effect in FCFS scheduling?
+          </p>
+          Several short processes wait behind one long process, reducing CPU and
+          device utilization.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            5. What is IPC? Mention the two fundamental IPC models.
+          </p>
+          IPC allows processes to communicate and exchange data. The two models
+          are shared memory and message passing.
+        </div>
+
+        <div class="answer">
+          <p class="question">6. Define CPU scheduling criteria.</p>
+          <ul>
+            <li><b>CPU Utilization:</b> Percentage of time the CPU is busy.</li>
+            <li><b>Throughput:</b> Processes completed per unit of time.</li>
+            <li>
+              <b>Turnaround Time:</b> Total time from arrival to completion.
+            </li>
+            <li><b>Waiting Time:</b> Time spent waiting in the ready queue.</li>
+            <li>
+              <b>Response Time:</b> Time from arrival until the process first
+              gets the CPU.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================= -->
+      <!-- OLD EXAMS -->
+      <!-- ================================= -->
+
+      <section id="old-exams">
+        <h2>3. Old Exam Answers</h2>
+
+        <div class="intro">
+          Answers are prepared from the lecture chapters. Handwritten answers on
+          the old exam papers are not used as the answer source.
+        </div>
+
+        <h3>Old Exam 1 — Midterm (2024)</h3>
+
+        <div class="answer">
+          <p class="question">
+            1. Define the Operating System and list its goals.
+          </p>
+          An OS is software that acts as an intermediary between the user and
+          computer hardware. Goals: execute user programs, make the computer
+          convenient to use, and use hardware efficiently.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            2. List any three advantages of multiprocessor systems.
+          </p>
+          Increased throughput, economy of scale through shared resources, and
+          increased reliability.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            3. List any four OS services that provide functions helpful to the
+            user.
+          </p>
+          User interface, program execution, I/O operations, and file-system
+          manipulation.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            4. List and describe process states from creation to termination.
+          </p>
+          <ol>
+            <li><b>New:</b> Process is being created.</li>
+            <li><b>Ready:</b> Waiting for CPU.</li>
+            <li><b>Running:</b> Being executed by CPU.</li>
+            <li><b>Waiting:</b> Waiting for an event or I/O.</li>
+            <li><b>Terminated:</b> Execution has finished.</li>
+          </ol>
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            5. Describe job queue, ready queue, and device (I/O) queue.
+          </p>
+          Job queue: all processes in the system. Ready queue: processes in
+          memory waiting for CPU. Device queue: processes waiting for a
+          particular I/O device.
+        </div>
+
+        <div class="answer">
+          <p class="question">6. Define threads and list their benefits.</p>
+          A thread is the smallest unit of CPU execution within a process.
+          Benefits: responsiveness, resource sharing, economy, and scalability.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            7. Differentiate between concurrency and parallelism with examples.
+          </p>
+          Concurrency means tasks make progress in overlapping periods, often by
+          CPU switching. Parallelism means tasks execute simultaneously on
+          different cores. Switching between a browser and music player is
+          concurrency; two cores executing separate tasks simultaneously is
+          parallelism.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            8. What are the two IPC models? Give strengths and weaknesses.
+          </p>
+          <ul>
+            <li>
+              <b>Shared memory:</b> Processes exchange data through common
+              memory. Strength: fast data exchange. Weakness: processes must
+              coordinate access.
+            </li>
+            <li>
+              <b>Message passing:</b> Processes send and receive messages.
+              Strength: structured communication without shared memory.
+              Weakness: message handling adds overhead.
+            </li>
+          </ul>
+        </div>
+
+        <h3>Old Exam 2 — Midterm (2022)</h3>
+
+        <h4>Part One — Fill in the Blanks</h4>
+
+        <div class="answer">
+          <p class="question">
+            1. ______ provides a system-call interface linking to system calls
+            made available by the OS.
+          </p>
+          API (Application Programming Interface).
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            2. Multiple command interpreters are known as ______.
+          </p>
+          Shells.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            3. Software frameworks that provide additional services to
+            application developers.
+          </p>
+          Middleware.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            4. A process finishes its final statement and asks the OS to delete
+            it using the exit system call.
+          </p>
+          Process termination.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            5. The CPU switches from one process to another.
+          </p>
+          Context switch.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            6. A process that holds no active components associated with an
+            application.
+          </p>
+          Empty process.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            7. The component that executes instructions and has registers for
+            storing data locally.
+          </p>
+          Core.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            8. Technology that abstracts one computer's hardware into several
+            execution environments.
+          </p>
+          Virtualization.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            9. The interface between a process and an operating system is
+            provided by ______.
+          </p>
+          System calls.
+        </div>
+
+        <h4>Part Two — Direct Questions</h4>
+
+        <div class="answer">
+          <p class="question">1. Explain dual-mode operation.</p>
+          Dual-mode operation protects the system using User Mode and Kernel
+          Mode. User Mode runs applications with limited privileges. Kernel Mode
+          allows the OS to execute privileged instructions and access hardware.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            2. List and explain three resource-management functions in an OS.
+          </p>
+          Process management creates, terminates, and schedules processes.
+          Memory management allocates and frees RAM. File management creates,
+          deletes, organizes, and controls access to files.
+        </div>
+
+        <div class="answer">
+          <p class="question">3. Discuss five operating-system services.</p>
+          User interface, program execution, I/O operations, file-system
+          manipulation, and communications.
+        </div>
+
+        <div class="answer">
+          <p class="question">4. Describe user interfaces.</p>
+          CLI allows users to type commands. GUI allows users to interact
+          through windows, icons, and menus. Other interfaces include
+          touch-screen and batch.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            5. What is a system call? List five system-call categories.
+          </p>
+          A system call is a programmatic request for an OS kernel service.
+          Categories: process control, file management, device management,
+          information maintenance, and communications. The sixth category is
+          protection.
+        </div>
+
+        <div class="answer">
+          <p class="question">
+            6. Differentiate between blocking send and nonblocking send.
+          </p>
+          Blocking send waits until the message can be sent or the operation
+          completes. Nonblocking send returns immediately without waiting for
+          completion.
+        </div>
+
+        <div class="answer">
+          <p class="question">7. Discuss the five different process states.</p>
+          New: being created. Ready: waiting for CPU. Running: executing.
+          Waiting: waiting for an event or I/O. Terminated: finished execution.
+        </div>
+      </section>
+    </main>
+
+    <footer class="subject-footer">
+      <nav>
+        <a href="index.html" class="active">Operating Systems</a>
+        <a href="aspnet.html">ASP.NET</a>
+        <!-- <a href="microprocessor.html">Microprocessor</a> -->
+      </nav>
+    </footer>
+  </body>
 </html>
