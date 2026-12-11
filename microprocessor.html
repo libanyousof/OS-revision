@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Microprocessor Exam Revision</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Microprocessor & Assembly Language</h1>
+      <p>Complete Exam Revision | Chapters 1–4</p>
+      <p class="subtitle">
+        SIMAD University • Theory • Calculations • Practice Exam
+      </p>
+    </header>
+
+    <nav>
+      <button class="active" onclick="showSection('theory', this)">
+        Theory
+      </button>
+      <button onclick="showSection('calculations', this)">Calculations</button>
+      <button onclick="showSection('quick-notes', this)">Quick Notes</button>
+      <button onclick="showSection('mock-exam', this)">Mock Exam</button>
+    </nav>
+
+    <main>
+      <!-- ================================================= -->
+      <!-- THEORY -->
+      <!-- ================================================= -->
+
+      <section id="theory" class="active">
+        <div class="intro">
+          <h2>Theory Revision</h2>
+          <p>
+            Study the four chapters. Focus on definitions, differences,
+            functions and important concepts.
+          </p>
+        </div>
+
+        <div class="subnav">
+          <button class="active" onclick="showTopic('chapter1', this)">
+            Chapter 1
+          </button>
+          <button onclick="showTopic('chapter2', this)">Chapter 2</button>
+          <button onclick="showTopic('chapter3', this)">Chapter 3</button>
+          <button onclick="showTopic('chapter4', this)">Chapter 4</button>
+        </div>
+
+        <!-- CHAPTER 1 -->
+
+        <div id="chapter1" class="topic-content">
+          <h2>Chapter 1: Introduction to Microprocessors</h2>
+
+          <h3>1. What is a Microprocessor?</h3>
+          <div class="answer">
+            <p>
+              A microprocessor is a programmable electronic device that performs
+              arithmetic, logical, control and data-processing operations.
+            </p>
+            <p>
+              It is essentially a CPU implemented on a single integrated circuit
+              (IC).
+            </p>
+          </div>
+
+          <h3>2. Main Functions of a Microprocessor</h3>
+          <ol>
+            <li>
+              <strong>Data Processing:</strong> Performs arithmetic and logical
+              operations.
+            </li>
+            <li>
+              <strong>Data Transfer:</strong> Moves data between registers,
+              memory and I/O devices.
+            </li>
+            <li>
+              <strong>Decision Making:</strong> Performs comparisons and
+              determines operations.
+            </li>
+            <li>
+              <strong>Control:</strong> Controls the sequence of operations.
+            </li>
+            <li>
+              <strong>Communication:</strong> Communicates with memory and
+              external devices.
+            </li>
+          </ol>
+
+          <h3>3. Basic Computer Organization</h3>
+          <p>A computer system contains:</p>
+          <ul>
+            <li>Input devices</li>
+            <li>CPU</li>
+            <li>Memory</li>
+            <li>Output devices</li>
+            <li>System buses</li>
+          </ul>
+
+          <div class="note">
+            <strong>Remember:</strong> Input → CPU ↔ Memory → Output.
+          </div>
+
+          <h3>4. Main Components of CPU</h3>
+
+          <h4>A. ALU (Arithmetic Logic Unit)</h4>
+          <p>Performs mathematical and logical operations.</p>
+          <ul>
+            <li>Arithmetic: ADD, SUB, MUL, DIV.</li>
+            <li>Logical: AND, OR, NOT, XOR.</li>
+            <li>Comparison operations.</li>
+          </ul>
+
+          <h4>B. Control Unit (CU)</h4>
+          <p>
+            Controls and coordinates processor operations. It determines which
+            instruction is executed, what operation occurs and when.
+          </p>
+
+          <h4>C. Registers</h4>
+          <p>
+            Small, very fast storage locations inside the CPU. They temporarily
+            hold data, addresses, instructions and intermediate results.
+          </p>
+
+          <h3>5. System Buses</h3>
+          <p>
+            A bus is a communication pathway used to transfer information
+            between the CPU, memory and I/O devices.
+          </p>
+
+          <table>
+            <tr>
+              <th>Bus</th>
+              <th>Function</th>
+              <th>Direction</th>
+            </tr>
+            <tr>
+              <td>Address Bus</td>
+              <td>Carries memory or I/O addresses.</td>
+              <td>CPU → Memory/I/O</td>
+            </tr>
+            <tr>
+              <td>Data Bus</td>
+              <td>Transfers actual data.</td>
+              <td>Two-way</td>
+            </tr>
+            <tr>
+              <td>Control Bus</td>
+              <td>Carries control signals such as Read and Write.</td>
+              <td>Both directions, depending on signal</td>
+            </tr>
+          </table>
+
+          <h3>6. Memory</h3>
+          <p>
+            Memory stores programs, instructions, data and intermediate results.
+          </p>
+
+          <table>
+            <tr>
+              <th>Memory Type</th>
+              <th>Description</th>
+              <th>Examples</th>
+            </tr>
+            <tr>
+              <td>Primary Memory</td>
+              <td>Memory directly used by the processor.</td>
+              <td>RAM, ROM</td>
+            </tr>
+            <tr>
+              <td>Secondary Storage</td>
+              <td>Long-term storage.</td>
+              <td>HDD, SSD</td>
+            </tr>
+          </table>
+
+          <h3>7. Input and Output</h3>
+          <ul>
+            <li>
+              <strong>Input:</strong> Provides information to the computer.
+              Examples: keyboard, mouse and sensors.
+            </li>
+            <li>
+              <strong>Output:</strong> Presents results. Examples: monitor,
+              printer and display.
+            </li>
+          </ul>
+
+          <h3>8. Microprocessor vs Microcontroller</h3>
+          <table>
+            <tr>
+              <th>Microprocessor</th>
+              <th>Microcontroller</th>
+            </tr>
+            <tr>
+              <td>Usually requires external memory.</td>
+              <td>Usually has integrated memory.</td>
+            </tr>
+            <tr>
+              <td>Usually requires external I/O.</td>
+              <td>Usually has integrated I/O.</td>
+            </tr>
+            <tr>
+              <td>More external components.</td>
+              <td>More self-contained.</td>
+            </tr>
+            <tr>
+              <td>General computing.</td>
+              <td>Embedded systems.</td>
+            </tr>
+            <tr>
+              <td>Example: Intel 8086.</td>
+              <td>Example: AVR ATmega32.</td>
+            </tr>
+          </table>
+
+          <h3>9. Instruction Cycle</h3>
+          <p>The processor follows three main steps:</p>
+          <ol>
+            <li><strong>Fetch:</strong> Gets the instruction from memory.</li>
+            <li>
+              <strong>Decode:</strong> Understands what the instruction means.
+            </li>
+            <li><strong>Execute:</strong> Performs the required operation.</li>
+          </ol>
+          <div class="formula">Fetch → Decode → Execute → Repeat</div>
+
+          <h3>10. Clock and Performance</h3>
+          <p>The processor operates according to a clock signal.</p>
+          <ul>
+            <li>Hz = cycles per second.</li>
+            <li>MHz = million cycles per second.</li>
+            <li>GHz = billion cycles per second.</li>
+          </ul>
+          <p>Example: 2 GHz = 2 billion clock cycles per second.</p>
+          <p>
+            Performance also depends on architecture, instruction efficiency,
+            number of cores, cache and memory performance.
+          </p>
+
+          <h3>11. Bits, Bytes and Words</h3>
+          <ul>
+            <li><strong>Bit:</strong> Smallest digital unit, 0 or 1.</li>
+            <li><strong>Byte:</strong> 8 bits.</li>
+            <li>
+              <strong>Word:</strong> Processor-dependent. In the 8086, a word is
+              16 bits.
+            </li>
+          </ul>
+
+          <h3>12. Machine Language vs Assembly Language</h3>
+          <table>
+            <tr>
+              <th>Machine Language</th>
+              <th>Assembly Language</th>
+            </tr>
+            <tr>
+              <td>Uses binary code.</td>
+              <td>Uses symbolic instructions.</td>
+            </tr>
+            <tr>
+              <td>Directly understood by CPU.</td>
+              <td>Must be translated.</td>
+            </tr>
+            <tr>
+              <td>Difficult for humans.</td>
+              <td>Easier for humans.</td>
+            </tr>
+            <tr>
+              <td>Processor-specific.</td>
+              <td>Processor-specific.</td>
+            </tr>
+          </table>
+
+          <h3>13. Assembler and Development Tools</h3>
+          <ul>
+            <li>
+              <strong>Assembler:</strong> Translates assembly language into
+              machine code.
+            </li>
+            <li>
+              <strong>Linker:</strong> Produces an executable program from
+              object files and required libraries.
+            </li>
+            <li><strong>Debugger:</strong> Finds and helps fix errors.</li>
+            <li>
+              <strong>Simulator/Emulator:</strong> Runs programs without the
+              target hardware.
+            </li>
+            <li>
+              <strong>IDE:</strong> Combines development tools in one
+              environment.
+            </li>
+          </ul>
+
+          <h3>14. Assembly Language Concepts</h3>
+          <ul>
+            <li>
+              <strong>Mnemonic:</strong> Symbolic name of an operation, e.g.
+              MOV, ADD, SUB.
+            </li>
+            <li>
+              <strong>Operand:</strong> Data or register used by an instruction.
+            </li>
+            <li>
+              <strong>Register:</strong> Small storage location inside the
+              processor.
+            </li>
+          </ul>
+        </div>
+
+        <!-- CHAPTER 2 -->
+
+        <div id="chapter2" class="topic-content" style="display: none">
+          <h2>Chapter 2: Intel 8086 Architecture</h2>
+
+          <h3>1. Introduction to Intel 8086</h3>
+          <p>
+            Intel 8086 is a 16-bit microprocessor introduced by Intel in 1978.
+          </p>
+
+          <h3>2. Main Specifications</h3>
+          <table>
+            <tr>
+              <th>Feature</th>
+              <th>8086</th>
+            </tr>
+            <tr>
+              <td>Word size</td>
+              <td>16 bits</td>
+            </tr>
+            <tr>
+              <td>Data bus</td>
+              <td>16 bits</td>
+            </tr>
+            <tr>
+              <td>Address bus</td>
+              <td>20 bits</td>
+            </tr>
+            <tr>
+              <td>Maximum memory</td>
+              <td>1 MB</td>
+            </tr>
+            <tr>
+              <td>Instruction queue</td>
+              <td>6 bytes</td>
+            </tr>
+            <tr>
+              <td>General registers</td>
+              <td>AX, BX, CX, DX</td>
+            </tr>
+            <tr>
+              <td>Segment registers</td>
+              <td>CS, DS, SS, ES</td>
+            </tr>
+            <tr>
+              <td>Functional units</td>
+              <td>BIU and EU</td>
+            </tr>
+          </table>
+
+          <h3>3. Main Units of 8086</h3>
+          <h4>A. BIU (Bus Interface Unit)</h4>
+          <p>
+            BIU manages communication between the processor and external memory
+            or I/O devices.
+          </p>
+          <ul>
+            <li>Fetches instruction bytes from memory.</li>
+            <li>Reads and writes data to memory.</li>
+            <li>Communicates with I/O devices.</li>
+            <li>Generates physical addresses.</li>
+            <li>Maintains the instruction queue.</li>
+            <li>Manages external bus operations.</li>
+          </ul>
+
+          <h4>B. EU (Execution Unit)</h4>
+          <p>EU executes instructions fetched by the BIU.</p>
+          <ul>
+            <li>Decodes instructions.</li>
+            <li>Performs arithmetic operations.</li>
+            <li>Performs logical operations.</li>
+            <li>Updates FLAGS.</li>
+            <li>Processes data in registers.</li>
+            <li>Requests memory or I/O operations through BIU.</li>
+          </ul>
+
+          <h3>4. BIU vs EU</h3>
+          <table>
+            <tr>
+              <th>BIU</th>
+              <th>EU</th>
+            </tr>
+            <tr>
+              <td>Bus Interface Unit.</td>
+              <td>Execution Unit.</td>
+            </tr>
+            <tr>
+              <td>Fetches instructions.</td>
+              <td>Executes instructions.</td>
+            </tr>
+            <tr>
+              <td>Generates physical addresses.</td>
+              <td>Performs arithmetic and logic.</td>
+            </tr>
+            <tr>
+              <td>Handles memory and I/O communication.</td>
+              <td>Decodes and controls execution.</td>
+            </tr>
+          </table>
+
+          <h3>5. General-Purpose Registers</h3>
+          <p>The 8086 has four main 16-bit general-purpose registers.</p>
+
+          <table>
+            <tr>
+              <th>Register</th>
+              <th>Full Name</th>
+              <th>Main Role</th>
+            </tr>
+            <tr>
+              <td>AX</td>
+              <td>Accumulator</td>
+              <td>Arithmetic and data operations.</td>
+            </tr>
+            <tr>
+              <td>BX</td>
+              <td>Base</td>
+              <td>Data and base addressing.</td>
+            </tr>
+            <tr>
+              <td>CX</td>
+              <td>Count</td>
+              <td>Loop counter and repeated operations.</td>
+            </tr>
+            <tr>
+              <td>DX</td>
+              <td>Data</td>
+              <td>Multiplication, division and I/O addressing.</td>
+            </tr>
+          </table>
+
+          <h3>6. Register Division</h3>
+          <p>
+            Each 16-bit general register can be divided into two 8-bit parts.
+          </p>
+
+          <table>
+            <tr>
+              <th>16-bit Register</th>
+              <th>Upper 8 bits</th>
+              <th>Lower 8 bits</th>
+            </tr>
+            <tr>
+              <td>AX</td>
+              <td>AH</td>
+              <td>AL</td>
+            </tr>
+            <tr>
+              <td>BX</td>
+              <td>BH</td>
+              <td>BL</td>
+            </tr>
+            <tr>
+              <td>CX</td>
+              <td>CH</td>
+              <td>CL</td>
+            </tr>
+            <tr>
+              <td>DX</td>
+              <td>DH</td>
+              <td>DL</td>
+            </tr>
+          </table>
+
+          <div class="answer">
+            <p><strong>Example:</strong> If AX = 1234H:</p>
+            <p>AH = 12H and AL = 34H.</p>
+          </div>
+
+          <h3>7. Pointer and Index Registers</h3>
+          <ul>
+            <li>
+              <strong>SP (Stack Pointer):</strong> Points to the top of the
+              stack.
+            </li>
+            <li>
+              <strong>BP (Base Pointer):</strong> Accesses data in the stack
+              segment.
+            </li>
+            <li><strong>SI (Source Index):</strong> Identifies source data.</li>
+            <li>
+              <strong>DI (Destination Index):</strong> Identifies destination
+              data.
+            </li>
+          </ul>
+
+          <h3>8. Segment Registers</h3>
+          <table>
+            <tr>
+              <th>Register</th>
+              <th>Meaning</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td>CS</td>
+              <td>Code Segment</td>
+              <td>Contains program instructions.</td>
+            </tr>
+            <tr>
+              <td>DS</td>
+              <td>Data Segment</td>
+              <td>Contains program data.</td>
+            </tr>
+            <tr>
+              <td>SS</td>
+              <td>Stack Segment</td>
+              <td>Contains stack data.</td>
+            </tr>
+            <tr>
+              <td>ES</td>
+              <td>Extra Segment</td>
+              <td>Additional data segment.</td>
+            </tr>
+          </table>
+
+          <h3>9. IP Register</h3>
+          <p>
+            <strong>IP (Instruction Pointer)</strong> contains the offset of the
+            next instruction byte to fetch in the current code segment.
+          </p>
+          <p>
+            CS and IP are used together to calculate the physical address of the
+            next instruction.
+          </p>
+
+          <h3>10. FLAGS Register</h3>
+          <p>
+            FLAGS contains status and control flags that describe results or
+            control processor operations.
+          </p>
+
+          <table>
+            <tr>
+              <th>Flag</th>
+              <th>Meaning</th>
+              <th>Function</th>
+            </tr>
+            <tr>
+              <td>CF</td>
+              <td>Carry Flag</td>
+              <td>Indicates carry or borrow.</td>
+            </tr>
+            <tr>
+              <td>PF</td>
+              <td>Parity Flag</td>
+              <td>Indicates even parity in the low-order byte.</td>
+            </tr>
+            <tr>
+              <td>AF</td>
+              <td>Auxiliary Carry</td>
+              <td>Carry between bit 3 and bit 4.</td>
+            </tr>
+            <tr>
+              <td>ZF</td>
+              <td>Zero Flag</td>
+              <td>Set when result is zero.</td>
+            </tr>
+            <tr>
+              <td>SF</td>
+              <td>Sign Flag</td>
+              <td>Reflects the most significant bit.</td>
+            </tr>
+            <tr>
+              <td>TF</td>
+              <td>Trap Flag</td>
+              <td>Enables single-step execution.</td>
+            </tr>
+            <tr>
+              <td>IF</td>
+              <td>Interrupt Flag</td>
+              <td>Controls maskable interrupts.</td>
+            </tr>
+            <tr>
+              <td>DF</td>
+              <td>Direction Flag</td>
+              <td>Controls string movement direction.</td>
+            </tr>
+            <tr>
+              <td>OF</td>
+              <td>Overflow Flag</td>
+              <td>Indicates signed overflow.</td>
+            </tr>
+          </table>
+
+          <h3>11. Memory Segmentation</h3>
+          <p>The 8086 divides memory into logical segments:</p>
+          <ul>
+            <li>Code Segment</li>
+            <li>Data Segment</li>
+            <li>Stack Segment</li>
+            <li>Extra Segment</li>
+          </ul>
+          <p>
+            Each segment is identified by a 16-bit segment value and can cover
+            up to 64 KB of offsets. Segments may overlap in physical memory.
+          </p>
+
+          <h3>12. Instruction Queue and Pipelining</h3>
+          <p>The 8086 has a 6-byte instruction queue.</p>
+          <ul>
+            <li>BIU fetches instruction bytes from memory.</li>
+            <li>Bytes are stored in the queue.</li>
+            <li>EU takes bytes from the queue and executes instructions.</li>
+            <li>
+              BIU can fetch more bytes while EU executes, when the bus is
+              available.
+            </li>
+          </ul>
+          <div class="note">
+            <strong>Pipelining:</strong> Overlapping instruction fetching and
+            execution to improve processing efficiency.
+          </div>
+
+          <h3>13. Stack Operations</h3>
+          <p>
+            The stack stores temporary data, procedure calls and return
+            addresses.
+          </p>
+          <ul>
+            <li>
+              <strong>PUSH:</strong> Stores a word on the stack. SP decreases by
+              2.
+            </li>
+            <li>
+              <strong>POP:</strong> Reads a word from the stack. SP increases by
+              2.
+            </li>
+          </ul>
+          <p>The 8086 stack normally grows toward lower memory addresses.</p>
+
+          <h3>14. Control Signals</h3>
+          <ul>
+            <li><strong>RD:</strong> Read control.</li>
+            <li><strong>WR:</strong> Write control.</li>
+            <li>
+              <strong>READY:</strong> Indicates whether a device is ready.
+            </li>
+            <li><strong>INTR:</strong> Maskable interrupt request.</li>
+            <li><strong>NMI:</strong> Non-maskable interrupt request.</li>
+            <li><strong>RESET:</strong> Resets the processor.</li>
+            <li><strong>ALE:</strong> Address Latch Enable.</li>
+          </ul>
+        </div>
+
+        <!-- CHAPTER 3 -->
+
+        <div id="chapter3" class="topic-content" style="display: none">
+          <h2>Chapter 3: 8086 Instruction Set and Addressing Modes</h2>
+
+          <h3>1. What Is an Instruction?</h3>
+          <p>An instruction tells the processor what operation to perform.</p>
+          <p>Examples: MOV, ADD, SUB, INC, JMP.</p>
+
+          <h3>2. General Format of an Instruction</h3>
+          <div class="formula">MNEMONIC destination, source</div>
+          <p>Example: <code class="inline-code">MOV AX, BX</code></p>
+          <ul>
+            <li><strong>MOV:</strong> Mnemonic / operation.</li>
+            <li><strong>AX:</strong> Destination.</li>
+            <li><strong>BX:</strong> Source.</li>
+          </ul>
+          <div class="note">Destination comes first; source comes second.</div>
+
+          <h3>3. Understanding Operands</h3>
+          <ul>
+            <li>
+              <strong>Register operand:</strong> Data is in a register. Example:
+              MOV AX, BX.
+            </li>
+            <li>
+              <strong>Immediate operand:</strong> Value is written directly in
+              the instruction. Example: MOV AX, 1234H.
+            </li>
+            <li>
+              <strong>Memory operand:</strong> Data is accessed from memory.
+              Example: MOV AX, [2000H].
+            </li>
+          </ul>
+
+          <h3>4. Byte and Word</h3>
+          <table>
+            <tr>
+              <th>Size</th>
+              <th>Bits</th>
+              <th>Example</th>
+            </tr>
+            <tr>
+              <td>Byte</td>
+              <td>8 bits</td>
+              <td>AL, BL</td>
+            </tr>
+            <tr>
+              <td>Word</td>
+              <td>16 bits</td>
+              <td>AX, BX</td>
+            </tr>
+          </table>
+
+          <div class="note">
+            Source and destination sizes must match. MOV AX, BL is invalid
+            because AX is 16-bit and BL is 8-bit.
+          </div>
+
+          <h3>5. What Is an Addressing Mode?</h3>
+          <p>
+            An addressing mode describes how an instruction identifies its
+            source data or destination.
+          </p>
+
+          <h3>6. Types of Addressing Modes</h3>
+
+          <h4>A. Immediate Addressing</h4>
+          <p>The actual value is included in the instruction.</p>
+          <pre>
+MOV AX, 1234H
+MOV CL, 05H</pre
+          >
+          <p>
+            AX receives 1234H. No memory location is read for the immediate
+            operand.
+          </p>
+
+          <h4>B. Register Addressing</h4>
+          <p>The operand is located in a register.</p>
+          <pre>MOV AX, BX</pre>
+          <p>Copies the value in BX into AX.</p>
+
+          <h4>C. Direct Memory Addressing</h4>
+          <p>The instruction specifies the memory offset directly.</p>
+          <pre>MOV AX, [2000H]</pre>
+          <p>Reads the word stored at memory offset 2000H into AX.</p>
+
+          <h4>D. Register Indirect Addressing</h4>
+          <p>
+            A register holds the memory offset. Common registers are BX, BP, SI
+            and DI.
+          </p>
+          <pre>
+MOV BX, 2000H
+MOV AX, [BX]</pre
+          >
+          <p>AX receives the word stored at the memory offset held in BX.</p>
+
+          <h4>E. Based Addressing</h4>
+          <p>
+            A base register plus a displacement gives the effective address.
+          </p>
+          <pre>
+MOV BX, 1000H
+MOV AX, [BX+04H]</pre
+          >
+          <div class="formula">EA = BX + Displacement</div>
+          <p>EA = 1000H + 04H = 1004H.</p>
+
+          <h4>F. Indexed Addressing</h4>
+          <p>
+            An index register plus a displacement gives the effective address.
+          </p>
+          <pre>
+MOV SI, 1500H
+MOV AX, [SI+02H]</pre
+          >
+          <div class="formula">EA = SI + Displacement</div>
+          <p>EA = 1500H + 02H = 1502H.</p>
+
+          <h4>G. Based-Indexed Addressing</h4>
+          <p>A base register and an index register are added.</p>
+          <pre>
+MOV BX, 1000H
+MOV SI, 0020H
+MOV AX, [BX+SI]</pre
+          >
+          <div class="formula">EA = BX + SI</div>
+          <p>EA = 1000H + 0020H = 1020H.</p>
+          <p>Valid combinations:</p>
+          <ul>
+            <li>BX + SI</li>
+            <li>BX + DI</li>
+            <li>BP + SI</li>
+            <li>BP + DI</li>
+          </ul>
+
+          <h4>H. Based-Indexed with Displacement</h4>
+          <pre>
+MOV BX, 1000H
+MOV SI, 0020H
+MOV AX, [BX+SI+04H]</pre
+          >
+          <div class="formula">EA = BX + SI + Displacement</div>
+          <p>EA = 1000H + 0020H + 04H = 1024H.</p>
+
+          <h3>7. Addressing Modes Summary</h3>
+          <table>
+            <tr>
+              <th>Mode</th>
+              <th>Example</th>
+            </tr>
+            <tr>
+              <td>Immediate</td>
+              <td>MOV AX, 1234H</td>
+            </tr>
+            <tr>
+              <td>Register</td>
+              <td>MOV AX, BX</td>
+            </tr>
+            <tr>
+              <td>Direct Memory</td>
+              <td>MOV AX, [2000H]</td>
+            </tr>
+            <tr>
+              <td>Register Indirect</td>
+              <td>MOV AX, [BX]</td>
+            </tr>
+            <tr>
+              <td>Based</td>
+              <td>MOV AX, [BX+04H]</td>
+            </tr>
+            <tr>
+              <td>Indexed</td>
+              <td>MOV AX, [SI+02H]</td>
+            </tr>
+            <tr>
+              <td>Based-Indexed</td>
+              <td>MOV AX, [BX+SI]</td>
+            </tr>
+            <tr>
+              <td>Based-Indexed + Displacement</td>
+              <td>MOV AX, [BX+SI+04H]</td>
+            </tr>
+          </table>
+
+          <h3>8. Five Important MOV Rules</h3>
+          <ol>
+            <li>No direct memory-to-memory MOV.</li>
+            <li>Source and destination sizes must match.</li>
+            <li>No immediate value directly into a segment register.</li>
+            <li>
+              Not every register combination is allowed. CS cannot be the
+              destination of MOV.
+            </li>
+            <li>Square brackets indicate memory access.</li>
+          </ol>
+
+          <h4>Invalid Example 1</h4>
+          <pre>MOV AX, BL</pre>
+          <p>Why? AX is 16-bit and BL is 8-bit.</p>
+          <p>Valid alternative:</p>
+          <pre>MOV AL, BL</pre>
+
+          <h4>Invalid Example 2</h4>
+          <pre>MOV [1000H], [2000H]</pre>
+          <p>Why? Memory-to-memory MOV is not supported.</p>
+          <p>Valid alternative:</p>
+          <pre>
+MOV AX, [2000H]
+MOV [1000H], AX</pre
+          >
+
+          <h4>Invalid Example 3</h4>
+          <pre>MOV DS, 2000H</pre>
+          <p>
+            Why? Immediate data cannot be moved directly into a segment
+            register.
+          </p>
+          <p>Valid alternative:</p>
+          <pre>
+MOV AX, 2000H
+MOV DS, AX</pre
+          >
+
+          <h3>9. Important Difference: Brackets</h3>
+          <pre>
+MOV AX, BX
+MOV AX, [BX]</pre
+          >
+          <ul>
+            <li>First instruction: copies the value inside BX.</li>
+            <li>
+              Second instruction: reads memory at the offset stored in BX.
+            </li>
+          </ul>
+        </div>
+
+        <!-- CHAPTER 4 -->
+
+        <div id="chapter4" class="topic-content" style="display: none">
+          <h2>Chapter 4: Data Transfer and Arithmetic Instructions</h2>
+
+          <h3>1. MOV Instruction</h3>
+          <p>
+            MOV copies data from a source to a destination. The source stays
+            unchanged.
+          </p>
+          <div class="formula">MOV destination, source</div>
+          <pre>
+MOV AX, 0005H
+MOV BX, AX</pre
+          >
+          <p>Final result: AX = 0005H and BX = 0005H.</p>
+
+          <h3>2. XCHG Instruction</h3>
+          <p>XCHG exchanges (swaps) two values. Both operands change.</p>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0009H
+XCHG AX, BX</pre
+          >
+          <p>Final result: AX = 0009H and BX = 0005H.</p>
+
+          <h3>3. MOV vs XCHG</h3>
+          <table>
+            <tr>
+              <th>MOV</th>
+              <th>XCHG</th>
+            </tr>
+            <tr>
+              <td>Copies data.</td>
+              <td>Swaps data.</td>
+            </tr>
+            <tr>
+              <td>Source remains unchanged.</td>
+              <td>Both values change positions.</td>
+            </tr>
+            <tr>
+              <td>MOV AX, BX</td>
+              <td>XCHG AX, BX</td>
+            </tr>
+          </table>
+
+          <h3>4. ADD Instruction</h3>
+          <p>ADD adds two values and stores the result in the destination.</p>
+          <div class="formula">ADD destination, source</div>
+          <div class="formula">Destination = Destination + Source</div>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0003H
+ADD AX, BX</pre
+          >
+          <p>AX = 0008H. BX remains 0003H.</p>
+
+          <h3>5. SUB Instruction</h3>
+          <p>SUB subtracts the source from the destination.</p>
+          <div class="formula">SUB destination, source</div>
+          <div class="formula">Destination = Destination - Source</div>
+          <pre>
+MOV AX, 0009H
+MOV BX, 0004H
+SUB AX, BX</pre
+          >
+          <p>AX = 0005H. BX remains 0004H.</p>
+
+          <h3>6. INC and DEC</h3>
+          <p><strong>INC:</strong> Increases a value by 1.</p>
+          <p><strong>DEC:</strong> Decreases a value by 1.</p>
+          <pre>
+MOV AX, 0005H
+INC AX
+; AX = 0006H
+
+DEC AX
+; AX = 0005H</pre
+          >
+
+          <h3>7. MUL Instruction</h3>
+          <p>
+            MUL performs unsigned multiplication. One operand is written in the
+            instruction; the other is used implicitly by the processor.
+          </p>
+
+          <h4>8-bit Multiplication</h4>
+          <div class="formula">AL × operand → AX</div>
+          <pre>
+MOV AL, 05H
+MOV BL, 04H
+MUL BL</pre
+          >
+          <p>5 × 4 = 20 = 0014H.</p>
+          <table>
+            <tr>
+              <th>Register</th>
+              <th>Result</th>
+            </tr>
+            <tr>
+              <td>AH</td>
+              <td>00H</td>
+            </tr>
+            <tr>
+              <td>AL</td>
+              <td>14H</td>
+            </tr>
+            <tr>
+              <td>AX</td>
+              <td>0014H</td>
+            </tr>
+          </table>
+
+          <h4>16-bit Multiplication</h4>
+          <div class="formula">AX × operand → DX:AX</div>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0006H
+MUL BX</pre
+          >
+          <p>5 × 6 = 30 = 001EH.</p>
+          <table>
+            <tr>
+              <th>Register</th>
+              <th>Result</th>
+            </tr>
+            <tr>
+              <td>DX</td>
+              <td>0000H</td>
+            </tr>
+            <tr>
+              <td>AX</td>
+              <td>001EH</td>
+            </tr>
+          </table>
+          <p>
+            DX:AX is a combined 32-bit result. DX holds the high word and AX the
+            low word.
+          </p>
+
+          <h3>8. DIV Instruction</h3>
+          <p>DIV performs unsigned division and produces two results:</p>
+          <ul>
+            <li><strong>Quotient:</strong> Whole-number answer.</li>
+            <li><strong>Remainder:</strong> Amount left over.</li>
+          </ul>
+
+          <h4>8-bit Division</h4>
+          <div class="formula">
+            AX ÷ operand → AL = Quotient, AH = Remainder
+          </div>
+          <pre>
+MOV AX, 0017H
+MOV BL, 05H
+DIV BL</pre
+          >
+          <p>23 ÷ 5 = 4 remainder 3.</p>
+          <table>
+            <tr>
+              <th>Register</th>
+              <th>Value</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>AL</td>
+              <td>04H</td>
+              <td>Quotient</td>
+            </tr>
+            <tr>
+              <td>AH</td>
+              <td>03H</td>
+              <td>Remainder</td>
+            </tr>
+          </table>
+
+          <h4>16-bit Division</h4>
+          <div class="formula">
+            DX:AX ÷ operand → AX = Quotient, DX = Remainder
+          </div>
+          <pre>
+MOV DX, 0000H
+MOV AX, 001DH
+MOV BX, 0006H
+DIV BX</pre
+          >
+          <p>29 ÷ 6 = 4 remainder 5.</p>
+          <table>
+            <tr>
+              <th>Register</th>
+              <th>Value</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>AX</td>
+              <td>0004H</td>
+              <td>Quotient</td>
+            </tr>
+            <tr>
+              <td>DX</td>
+              <td>0005H</td>
+              <td>Remainder</td>
+            </tr>
+          </table>
+
+          <h3>9. FLAGS after Arithmetic</h3>
+          <table>
+            <tr>
+              <th>Flag</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>CF</td>
+              <td>Carry in addition or borrow in subtraction.</td>
+            </tr>
+            <tr>
+              <td>ZF</td>
+              <td>Set when result is zero.</td>
+            </tr>
+            <tr>
+              <td>SF</td>
+              <td>Reflects the most significant bit.</td>
+            </tr>
+            <tr>
+              <td>OF</td>
+              <td>Signed arithmetic overflow.</td>
+            </tr>
+          </table>
+
+          <h3>10. Special Rules</h3>
+          <ul>
+            <li>INC and DEC do not change CF.</li>
+            <li>
+              MUL: if the upper half of the result is nonzero, CF and OF are
+              set. If zero, both are cleared.
+            </li>
+            <li>Other arithmetic flags after MUL are undefined.</li>
+            <li>Never divide by zero.</li>
+            <li>
+              DIV can also cause an error if the quotient is too large for its
+              destination register.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- CALCULATIONS -->
+      <!-- ================================================= -->
+
+      <section id="calculations">
+        <div class="intro">
+          <h2>Calculations: Step-by-Step Lessons</h2>
+          <p>
+            Learn how to solve the calculation questions. Always show your
+            working in the exam.
+          </p>
+        </div>
+
+        <div class="subnav">
+          <button class="active" onclick="showTopic('calc1', this)">
+            Physical Address
+          </button>
+          <button onclick="showTopic('calc2', this)">Effective Address</button>
+          <button onclick="showTopic('calc3', this)">Registers</button>
+          <button onclick="showTopic('calc4', this)">Arithmetic</button>
+          <button onclick="showTopic('calc5', this)">MUL & DIV</button>
+          <button onclick="showTopic('calc6', this)">Flags</button>
+        </div>
+
+        <div id="calc1" class="topic-content">
+          <h2>1. Physical Address Calculation</h2>
+
+          <div class="note">
+            <strong
+              >This is one of the most important calculations in Chapter
+              2.</strong
+            >
+          </div>
+
+          <h3>Formula</h3>
+          <div class="formula">Physical Address = Segment × 10H + Offset</div>
+          <p>
+            Remember: multiplying by 10H means shifting the segment value left
+            by four bits (one hexadecimal digit).
+          </p>
+
+          <h3>Example 1</h3>
+          <p>Given:</p>
+          <ul>
+            <li>DS = 3000H</li>
+            <li>Offset = 1200H</li>
+          </ul>
+
+          <p><strong>Step 1:</strong> Multiply the segment by 10H.</p>
+          <pre>3000H × 10H = 30000H</pre>
+
+          <p><strong>Step 2:</strong> Add the offset.</p>
+          <pre>
+  30000H
++ 01200H
+--------
+  31200H</pre
+          >
+
+          <div class="answer">
+            <strong>Final Answer: 31200H</strong>
+          </div>
+
+          <h3>Example 2</h3>
+          <p>Given CS = 2500H and IP = 0100H.</p>
+          <pre>
+2500H × 10H = 25000H
+
+  25000H
++ 00100H
+--------
+  25100H</pre
+          >
+          <div class="answer"><strong>Physical Address = 25100H</strong></div>
+
+          <h3>Example 3: Practice</h3>
+          <p>Given SS = 4000H and SP = 0200H.</p>
+          <pre>
+4000H × 10H = 40000H
+
+  40000H
++ 00200H
+--------
+  40200H</pre
+          >
+          <div class="answer"><strong>Physical Address = 40200H</strong></div>
+
+          <div class="note">
+            <strong>Exam tip:</strong> Do not add the segment and offset
+            directly. First multiply the segment by 10H.
+          </div>
+        </div>
+
+        <div id="calc2" class="topic-content" style="display: none">
+          <h2>2. Effective Address (EA)</h2>
+          <p>
+            Effective Address is the offset calculated from registers and
+            displacement. It is not necessarily the physical address.
+          </p>
+
+          <h3>Formula 1: Based</h3>
+          <div class="formula">EA = BX or BP + Displacement</div>
+          <p>Example:</p>
+          <pre>
+MOV BX, 1000H
+MOV AX, [BX+04H]</pre
+          >
+          <pre>
+EA = 1000H + 0004H
+EA = 1004H</pre
+          >
+
+          <h3>Formula 2: Indexed</h3>
+          <div class="formula">EA = SI or DI + Displacement</div>
+          <p>Example:</p>
+          <pre>
+MOV SI, 1500H
+MOV AX, [SI+02H]</pre
+          >
+          <pre>
+EA = 1500H + 0002H
+EA = 1502H</pre
+          >
+
+          <h3>Formula 3: Based-Indexed</h3>
+          <div class="formula">EA = Base + Index</div>
+          <pre>
+BX = 1000H
+SI = 0020H
+
+EA = 1000H + 0020H
+EA = 1020H</pre
+          >
+
+          <h3>Formula 4: Based-Indexed with Displacement</h3>
+          <div class="formula">EA = Base + Index + Displacement</div>
+          <pre>
+BX = 1000H
+SI = 0020H
+Displacement = 04H
+
+EA = 1000H + 0020H + 0004H
+EA = 1024H</pre
+          >
+
+          <h3>Example 5: Full Calculation</h3>
+          <p>Given:</p>
+          <pre>
+DS = 2000H
+BX = 1000H
+SI = 0020H
+Displacement = 04H</pre
+          >
+
+          <p><strong>Step 1: Calculate EA.</strong></p>
+          <pre>
+EA = BX + SI + Displacement
+EA = 1000H + 0020H + 0004H
+EA = 1024H</pre
+          >
+
+          <p><strong>Step 2: Calculate physical address.</strong></p>
+          <pre>
+2000H × 10H = 20000H
+
+  20000H
++ 01024H
+--------
+  21024H</pre
+          >
+
+          <div class="answer">
+            <strong>EA = 1024H</strong><br />
+            <strong>Physical Address = 21024H</strong>
+          </div>
+        </div>
+
+        <div id="calc3" class="topic-content" style="display: none">
+          <h2>3. Register Calculations and Tracing</h2>
+
+          <h3>Example 1: Register Values</h3>
+          <pre>
+MOV AX, 1234H
+MOV BX, AX
+MOV CX, BX</pre
+          >
+          <p>Trace line by line:</p>
+          <table>
+            <tr>
+              <th>Instruction</th>
+              <th>AX</th>
+              <th>BX</th>
+              <th>CX</th>
+            </tr>
+            <tr>
+              <td>MOV AX, 1234H</td>
+              <td>1234H</td>
+              <td>—</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>MOV BX, AX</td>
+              <td>1234H</td>
+              <td>1234H</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>MOV CX, BX</td>
+              <td>1234H</td>
+              <td>1234H</td>
+              <td>1234H</td>
+            </tr>
+          </table>
+
+          <h3>Example 2: Register Exchange</h3>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0009H
+XCHG AX, BX</pre
+          >
+          <p>Before XCHG: AX = 5, BX = 9.</p>
+          <p>After XCHG: AX = 9, BX = 5.</p>
+
+          <h3>Example 3: Extract AH and AL</h3>
+          <p>Given AX = 5A3CH.</p>
+          <ul>
+            <li>AH = 5AH (upper byte).</li>
+            <li>AL = 3CH (lower byte).</li>
+          </ul>
+          <div class="note">
+            Split the four hexadecimal digits into two pairs: first pair AH,
+            second pair AL.
+          </div>
+        </div>
+
+        <div id="calc4" class="topic-content" style="display: none">
+          <h2>4. Addition, Subtraction, INC and DEC</h2>
+
+          <h3>Example 1: Addition</h3>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0003H
+ADD AX, BX</pre
+          >
+          <p>Calculation:</p>
+          <pre>
+AX = 0005H + 0003H
+AX = 0008H</pre
+          >
+          <p>Final: AX = 0008H, BX = 0003H.</p>
+
+          <h3>Example 2: Hexadecimal Addition</h3>
+          <pre>
+MOV AX, 0009H
+MOV BX, 0004H
+ADD AX, BX</pre
+          >
+          <pre>
+9 + 4 = 13 decimal
+13 decimal = D hexadecimal
+
+AX = 000DH</pre
+          >
+
+          <h3>Example 3: Subtraction</h3>
+          <pre>
+MOV AX, 0009H
+MOV BX, 0004H
+SUB AX, BX</pre
+          >
+          <pre>
+AX = 9 - 4
+AX = 5
+AX = 0005H</pre
+          >
+
+          <h3>Example 4: Zero Result</h3>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0005H
+SUB AX, BX</pre
+          >
+          <pre>
+AX = 5 - 5
+AX = 0000H
+ZF = 1</pre
+          >
+
+          <h3>Example 5: INC and DEC</h3>
+          <pre>
+MOV AX, 0005H
+INC AX
+; AX = 0006H
+
+DEC AX
+; AX = 0005H</pre
+          >
+
+          <div class="note">
+            INC adds 1. DEC subtracts 1. Both use one operand.
+          </div>
+        </div>
+
+        <div id="calc5" class="topic-content" style="display: none">
+          <h2>5. Multiplication and Division</h2>
+
+          <h3>A. 8-bit MUL</h3>
+          <div class="formula">AL × operand → AX</div>
+          <p>Example: 5 × 4.</p>
+          <pre>
+MOV AL, 05H
+MOV BL, 04H
+MUL BL</pre
+          >
+          <p>Calculation:</p>
+          <pre>
+5 × 4 = 20 decimal
+20 decimal = 14H
+
+AX = 0014H
+AH = 00H
+AL = 14H</pre
+          >
+
+          <h3>B. 16-bit MUL</h3>
+          <div class="formula">AX × operand → DX:AX</div>
+          <pre>
+MOV AX, 0005H
+MOV BX, 0006H
+MUL BX</pre
+          >
+          <pre>
+5 × 6 = 30 decimal
+30 decimal = 001EH
+
+DX = 0000H
+AX = 001EH</pre
+          >
+
+          <h3>C. 8-bit DIV</h3>
+          <div class="formula">
+            AX ÷ operand → AL = Quotient, AH = Remainder
+          </div>
+          <p>Example: 23 ÷ 5.</p>
+          <pre>
+MOV AX, 0017H
+MOV BL, 05H
+DIV BL</pre
+          >
+          <p>Convert hexadecimal first:</p>
+          <pre>
+17H = 23 decimal
+05H = 5 decimal
+
+23 ÷ 5 = 4 remainder 3</pre
+          >
+          <pre>
+AL = 04H  ; Quotient
+AH = 03H  ; Remainder</pre
+          >
+
+          <h3>D. 16-bit DIV</h3>
+          <div class="formula">
+            DX:AX ÷ operand → AX = Quotient, DX = Remainder
+          </div>
+          <pre>
+MOV DX, 0000H
+MOV AX, 001DH
+MOV BX, 0006H
+DIV BX</pre
+          >
+          <pre>
+1DH = 29 decimal
+06H = 6 decimal
+
+29 ÷ 6 = 4 remainder 5
+
+AX = 0004H
+DX = 0005H</pre
+          >
+
+          <h3>E. Verify Division</h3>
+          <div class="formula">Dividend = Divisor × Quotient + Remainder</div>
+          <p>Example:</p>
+          <pre>
+29 = 6 × 4 + 5
+29 = 24 + 5
+29 = 29 ✓</pre
+          >
+
+          <div class="note">
+            Never divide by zero. Always prepare the correct dividend register
+            or register pair before DIV.
+          </div>
+        </div>
+
+        <div id="calc6" class="topic-content" style="display: none">
+          <h2>6. FLAGS Calculations</h2>
+
+          <h3>Zero Flag (ZF)</h3>
+          <p>ZF = 1 when the result is zero.</p>
+          <pre>
+MOV AL, 05H
+SUB AL, 05H
+
+AL = 00H
+ZF = 1</pre
+          >
+
+          <h3>Carry Flag (CF)</h3>
+          <p>Example using an 8-bit register:</p>
+          <pre>
+MOV AL, 0FFH
+ADD AL, 01H</pre
+          >
+          <p>Calculation:</p>
+          <pre>FFH + 01H = 100H</pre>
+          <p>AL can store only 8 bits, so the result wraps to 00H.</p>
+          <pre>
+AL = 00H
+CF = 1
+ZF = 1</pre
+          >
+
+          <h3>Important FLAGS Rules</h3>
+          <ul>
+            <li>CF indicates unsigned carry or borrow.</li>
+            <li>ZF = 1 if result is zero.</li>
+            <li>SF reflects the most significant bit.</li>
+            <li>OF indicates signed overflow.</li>
+            <li>INC and DEC do not change CF.</li>
+            <li>
+              MUL sets CF and OF when the upper half of the result is nonzero.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- QUICK NOTES -->
+      <!-- ================================================= -->
+
+      <section id="quick-notes">
+        <div class="intro">
+          <h2>Quick Notes: Exam Highlights</h2>
+          <p>Revise these points before entering the exam hall.</p>
+        </div>
+
+        <h3>Chapter 1: Must Remember</h3>
+        <ul>
+          <li>Microprocessor = CPU on a single IC.</li>
+          <li>CPU components = ALU, CU and Registers.</li>
+          <li>Three buses = Address, Data and Control.</li>
+          <li>Instruction cycle = Fetch, Decode, Execute.</li>
+          <li>1 Byte = 8 bits.</li>
+          <li>8086 word = 16 bits.</li>
+          <li>Assembler translates assembly to machine code.</li>
+          <li>
+            Microprocessor vs Microcontroller: external components vs integrated
+            components.
+          </li>
+        </ul>
+
+        <h3>Chapter 2: Must Remember</h3>
+        <ul>
+          <li>8086 introduced in 1978.</li>
+          <li>16-bit processor.</li>
+          <li>20-bit address bus.</li>
+          <li>16-bit data bus.</li>
+          <li>Maximum physical memory = 1 MB.</li>
+          <li>Instruction queue = 6 bytes.</li>
+          <li>BIU fetches instructions and generates addresses.</li>
+          <li>EU decodes and executes instructions.</li>
+          <li>AX, BX, CX, DX = general-purpose registers.</li>
+          <li>CS, DS, SS, ES = segment registers.</li>
+          <li>IP = next instruction offset.</li>
+          <li>SP = stack pointer.</li>
+          <li>SI = source index.</li>
+          <li>DI = destination index.</li>
+        </ul>
+
+        <h3>Chapter 3: Must Remember</h3>
+        <ul>
+          <li>Mnemonic = operation name.</li>
+          <li>Operand = data or register used.</li>
+          <li>Destination comes first.</li>
+          <li>Byte = 8 bits; Word = 16 bits.</li>
+          <li>Square brackets [ ] mean memory access.</li>
+          <li>Immediate = value inside instruction.</li>
+          <li>Register = data inside a register.</li>
+          <li>Direct = memory offset written directly.</li>
+          <li>Indirect = register contains the offset.</li>
+          <li>EA = Effective Address.</li>
+          <li>Physical address = Segment × 10H + Offset.</li>
+        </ul>
+
+        <h3>Chapter 4: Must Remember</h3>
+        <table>
+          <tr>
+            <th>Instruction</th>
+            <th>Meaning</th>
+          </tr>
+          <tr>
+            <td>MOV</td>
+            <td>Copy data.</td>
+          </tr>
+          <tr>
+            <td>XCHG</td>
+            <td>Swap data.</td>
+          </tr>
+          <tr>
+            <td>ADD</td>
+            <td>Add values.</td>
+          </tr>
+          <tr>
+            <td>SUB</td>
+            <td>Subtract values.</td>
+          </tr>
+          <tr>
+            <td>INC</td>
+            <td>Add 1.</td>
+          </tr>
+          <tr>
+            <td>DEC</td>
+            <td>Subtract 1.</td>
+          </tr>
+          <tr>
+            <td>MUL</td>
+            <td>Unsigned multiplication.</td>
+          </tr>
+          <tr>
+            <td>DIV</td>
+            <td>Unsigned division.</td>
+          </tr>
+        </table>
+
+        <h3>Critical Formulas</h3>
+        <div class="formula">Physical Address = Segment × 10H + Offset</div>
+        <div class="formula">EA = Base + Index + Displacement</div>
+        <div class="formula">8-bit MUL: AL × operand → AX</div>
+        <div class="formula">16-bit MUL: AX × operand → DX:AX</div>
+        <div class="formula">
+          8-bit DIV: AX ÷ operand → AL quotient, AH remainder
+        </div>
+        <div class="formula">
+          16-bit DIV: DX:AX ÷ operand → AX quotient, DX remainder
+        </div>
+        <div class="formula">Dividend = Divisor × Quotient + Remainder</div>
+
+        <h3>Common Exam Questions</h3>
+
+        <div class="question">
+          Q1. What are the three main components of a CPU?
+        </div>
+        <div class="answer">ALU, Control Unit and Registers.</div>
+
+        <div class="question">
+          Q2. What is the difference between BIU and EU?
+        </div>
+        <div class="answer">
+          BIU fetches instructions and handles bus communication. EU decodes and
+          executes instructions.
+        </div>
+
+        <div class="question">Q3. What is the maximum memory of 8086?</div>
+        <div class="answer">1 MB.</div>
+
+        <div class="question">
+          Q4. What is the size of the instruction queue?
+        </div>
+        <div class="answer">6 bytes.</div>
+
+        <div class="question">Q5. What does MOV AX, [2000H] mean?</div>
+        <div class="answer">
+          Read the value stored in memory at offset 2000H into AX.
+        </div>
+
+        <div class="question">
+          Q6. What is the difference between MOV and XCHG?
+        </div>
+        <div class="answer">MOV copies data; XCHG swaps two values.</div>
+
+        <div class="question">Q7. Where does the result of 8-bit MUL go?</div>
+        <div class="answer">AX (AH:AL).</div>
+
+        <div class="question">Q8. Where does the result of 16-bit MUL go?</div>
+        <div class="answer">DX:AX.</div>
+
+        <div class="question">
+          Q9. Where are the quotient and remainder stored after 8-bit DIV?
+        </div>
+        <div class="answer">AL = Quotient; AH = Remainder.</div>
+
+        <div class="question">
+          Q10. What happens when a division by zero is attempted?
+        </div>
+        <div class="answer">A divide error occurs.</div>
+
+        <div class="question">
+          Q11. Which flag is set when the result is zero?
+        </div>
+        <div class="answer">Zero Flag (ZF).</div>
+
+        <div class="question">Q12. Does INC change the Carry Flag?</div>
+        <div class="answer">No. INC and DEC do not change CF.</div>
+      </section>
+
+      <!-- ================================================= -->
+      <!-- MOCK EXAM -->
+      <!-- ================================================= -->
+
+      <section id="mock-exam">
+        <div class="intro">
+          <h2>Full Practice Mock Exam</h2>
+          <p>
+            SIMAD University style • Challenging practice • All four chapters
+          </p>
+          <p>
+            <strong>Total: 60 Marks | Suggested time: 1 hour 30 minutes</strong>
+          </p>
+        </div>
+
+        <div class="note">
+          <strong>Instructions:</strong>
+          <ul>
+            <li>Answer all questions.</li>
+            <li>Show your calculations step by step.</li>
+            <li>For instruction tracing, show the final register values.</li>
+            <li>Try the questions before opening the answer guide.</li>
+          </ul>
+        </div>
+
+        <h2>Section A: Theory (20 Marks)</h2>
+
+        <div class="question">Q1. (4 Marks)</div>
+        <ol type="a">
+          <li>Define a microprocessor.</li>
+          <li>List four main functions of a microprocessor.</li>
+          <li>Name the three main components of a CPU.</li>
+        </ol>
+
+        <div class="question">Q2. (4 Marks)</div>
+        <ol type="a">
+          <li>
+            Explain the difference between Address Bus, Data Bus and Control
+            Bus.
+          </li>
+          <li>Differentiate between a microprocessor and a microcontroller.</li>
+        </ol>
+
+        <div class="question">Q3. (4 Marks)</div>
+        <ol type="a">
+          <li>Explain BIU and EU.</li>
+          <li>List four responsibilities of BIU.</li>
+          <li>What is the size of the 8086 instruction queue?</li>
+        </ol>
+
+        <div class="question">Q4. (4 Marks)</div>
+        <ol type="a">
+          <li>List the four general-purpose registers.</li>
+          <li>Explain CS, DS, SS and ES.</li>
+          <li>What is the function of IP?</li>
+        </ol>
+
+        <div class="question">Q5. (4 Marks)</div>
+        <ol type="a">
+          <li>Define addressing mode.</li>
+          <li>Explain immediate, register and direct memory addressing.</li>
+          <li>What does a square bracket mean in assembly language?</li>
+        </ol>
+
+        <h2>Section B: Calculations (20 Marks)</h2>
+
+        <div class="question">Q6. Physical Address (4 Marks)</div>
+        <p>Given:</p>
+        <pre>
+DS = 3500H
+Offset = 1250H</pre
+        >
+        <p>Calculate the physical address. Show all steps.</p>
+
+        <div class="question">Q7. Effective Address (4 Marks)</div>
+        <p>Given:</p>
+        <pre>
+BX = 2000H
+SI = 0100H
+Displacement = 0020H</pre
+        >
+        <p>Calculate the effective address for:</p>
+        <pre>MOV AX, [BX+SI+20H]</pre>
+
+        <div class="question">Q8. Register Calculation (3 Marks)</div>
+        <p>
+          Trace the following instructions and find the final contents of AX, BX
+          and CX.
+        </p>
+        <pre>
+MOV AX, 0010H
+MOV BX, 0020H
+MOV CX, AX
+ADD AX, BX
+XCHG AX, CX</pre
+        >
+
+        <div class="question">Q9. Multiplication (4 Marks)</div>
+        <p>Find the final values of AX, DX, AH and AL where applicable.</p>
+        <pre>
+MOV AL, 06H
+MOV BL, 05H
+MUL BL</pre
+        >
+        <p>Also explain where the result is stored.</p>
+
+        <div class="question">Q10. Division (5 Marks)</div>
+        <p>Given:</p>
+        <pre>
+MOV AX, 001DH
+MOV BL, 06H
+DIV BL</pre
+        >
+        <ol type="a">
+          <li>Calculate the quotient.</li>
+          <li>Calculate the remainder.</li>
+          <li>State the final values of AL and AH.</li>
+        </ol>
+
+        <h2>Section C: Assembly Instructions and Problem Solving (20 Marks)</h2>
+
+        <div class="question">Q11. Identify Addressing Modes (5 Marks)</div>
+        <p>Identify the addressing mode of each instruction.</p>
+        <ol>
+          <li>MOV AX, 1234H</li>
+          <li>MOV AX, BX</li>
+          <li>MOV AX, [2000H]</li>
+          <li>MOV AX, [SI]</li>
+          <li>MOV AX, [BX+SI+04H]</li>
+        </ol>
+
+        <div class="question">Q12. Find and Correct Errors (5 Marks)</div>
+        <p>
+          Explain why each instruction is invalid and provide a valid
+          alternative.
+        </p>
+        <ol>
+          <li>MOV AX, BL</li>
+          <li>MOV [1000H], [2000H]</li>
+          <li>MOV DS, 2000H</li>
+        </ol>
+
+        <div class="question">Q13. Trace Arithmetic Instructions (5 Marks)</div>
+        <p>Find the final values of AX and BX.</p>
+        <pre>
+MOV AX, 000AH
+MOV BX, 0003H
+ADD AX, BX
+SUB AX, 0002H
+INC BX
+DEC AX</pre
+        >
+
+        <div class="question">Q14. Explain MUL and DIV (5 Marks)</div>
+        <ol type="a">
+          <li>Explain the difference between 8-bit and 16-bit MUL.</li>
+          <li>Where are the results stored after 8-bit DIV?</li>
+          <li>Where are the results stored after 16-bit DIV?</li>
+          <li>What is an implicit operand?</li>
+        </ol>
+
+        <hr />
+
+        <h2>Mock Exam Answer Guide</h2>
+        <p>Attempt the entire exam first. Then open the answers below.</p>
+
+        <details>
+          <summary><strong>Section A: Theory Answers</strong></summary>
+
+          <h4>Q1</h4>
+          <p>
+            A microprocessor is a programmable electronic device that performs
+            arithmetic, logical, control and data-processing operations.
+          </p>
+          <p>
+            Functions: data processing, data transfer, decision making and
+            control.
+          </p>
+          <p>CPU components: ALU, Control Unit and Registers.</p>
+
+          <h4>Q2</h4>
+          <ul>
+            <li>Address Bus carries addresses.</li>
+            <li>Data Bus transfers data.</li>
+            <li>Control Bus carries control signals.</li>
+          </ul>
+          <p>
+            A microprocessor usually requires external memory and I/O. A
+            microcontroller usually integrates CPU, memory and I/O.
+          </p>
+
+          <h4>Q3</h4>
+          <p>
+            BIU handles communication, fetching and physical address generation.
+            EU decodes and executes instructions.
+          </p>
+          <p>
+            BIU responsibilities: fetching instructions, reading memory, writing
+            memory and generating physical addresses.
+          </p>
+          <p>Instruction queue = 6 bytes.</p>
+
+          <h4>Q4</h4>
+          <p>AX, BX, CX and DX.</p>
+          <ul>
+            <li>CS = Code Segment.</li>
+            <li>DS = Data Segment.</li>
+            <li>SS = Stack Segment.</li>
+            <li>ES = Extra Segment.</li>
+          </ul>
+          <p>IP stores the offset of the next instruction byte to fetch.</p>
+
+          <h4>Q5</h4>
+          <p>
+            An addressing mode explains how an instruction identifies its data.
+          </p>
+          <ul>
+            <li>Immediate: value written directly in instruction.</li>
+            <li>Register: value held in a register.</li>
+            <li>Direct memory: memory offset written in instruction.</li>
+          </ul>
+          <p>Square brackets mean memory access.</p>
+        </details>
+
+        <details>
+          <summary><strong>Section B: Calculation Answers</strong></summary>
+
+          <h4>Q6</h4>
+          <pre>
+3500H × 10H = 35000H
+
+  35000H
++ 01250H
+--------
+  36250H</pre
+          >
+          <strong>Answer: 36250H</strong>
+
+          <h4>Q7</h4>
+          <pre>
+EA = BX + SI + Displacement
+EA = 2000H + 0100H + 0020H
+EA = 2120H</pre
+          >
+          <strong>Answer: 2120H</strong>
+
+          <h4>Q8</h4>
+          <pre>
+After line 1: AX = 0010H
+After line 2: BX = 0020H
+After line 3: CX = 0010H
+After line 4: AX = 0030H
+After line 5: AX = 0010H, CX = 0030H</pre
+          >
+          <strong>Final: AX = 0010H, BX = 0020H, CX = 0030H.</strong>
+
+          <h4>Q9</h4>
+          <pre>
+6 × 5 = 30 decimal
+30 decimal = 1EH
+
+AX = 001EH
+AH = 00H
+AL = 1EH</pre
+          >
+          <strong>Answer: AX = 001EH.</strong>
+
+          <h4>Q10</h4>
+          <pre>
+1DH = 29 decimal
+06H = 6 decimal
+
+29 ÷ 6 = 4 remainder 5
+
+AL = 04H
+AH = 05H</pre
+          >
+          <strong>Quotient = 04H; Remainder = 05H.</strong>
+        </details>
+
+        <details>
+          <summary><strong>Section C: Instruction Answers</strong></summary>
+
+          <h4>Q11</h4>
+          <ol>
+            <li>Immediate.</li>
+            <li>Register.</li>
+            <li>Direct memory.</li>
+            <li>Register indirect.</li>
+            <li>Based-indexed with displacement.</li>
+          </ol>
+
+          <h4>Q12</h4>
+          <ol>
+            <li>Different sizes. Alternative: MOV AL, BL.</li>
+            <li>
+              Memory-to-memory is not supported. Alternative: MOV AX, [2000H]
+              then MOV [1000H], AX.
+            </li>
+            <li>
+              Immediate cannot be moved directly into DS. Alternative: MOV AX,
+              2000H then MOV DS, AX.
+            </li>
+          </ol>
+
+          <h4>Q13</h4>
+          <pre>
+AX = 000AH
+BX = 0003H
+
+ADD AX, BX → AX = 000DH
+SUB AX, 0002H → AX = 000BH
+INC BX → BX = 0004H
+DEC AX → AX = 000AH</pre
+          >
+          <strong>Final: AX = 000AH, BX = 0004H.</strong>
+
+          <h4>Q14</h4>
+          <ul>
+            <li>8-bit MUL: AL × operand → AX.</li>
+            <li>16-bit MUL: AX × operand → DX:AX.</li>
+            <li>8-bit DIV: AL = quotient, AH = remainder.</li>
+            <li>16-bit DIV: AX = quotient, DX = remainder.</li>
+            <li>
+              An implicit operand is a register automatically used by the
+              processor without being written in the instruction.
+            </li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <!-- BOTTOM SUBJECT LINKS -->
+    <footer class="subject-footer">
+      <nav>
+        <a href="microprocessor.html" class="active">Microprocessor</a>
+        <a href="aspnet.html">ASP.NET</a>
+        <a href="index.html">Operating Systems</a>
+      </nav>
+    </footer>
+
+    <script>
+      function showSection(id, button) {
+        document.querySelectorAll("main > section").forEach((section) => {
+          section.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+
+        document.querySelectorAll("body > nav button").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function showTopic(id, button) {
+        const parent =
+          button.closest("section") || button.parentElement.parentElement;
+
+        parent.querySelectorAll(".topic-content").forEach((topic) => {
+          topic.style.display = "none";
+        });
+
+        document.getElementById(id).style.display = "block";
+
+        button.parentElement.querySelectorAll("button").forEach((btn) => {
+          btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+      }
+    </script>
+  </body>
+</html>

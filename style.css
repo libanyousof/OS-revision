@@ -1,11 +1,15 @@
+/* GENERAL PAGE */
 * {
   box-sizing: border-box;
 }
 
-/* GENERAL PAGE */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  padding-bottom: 85px;
+  padding: 0 0 65px;
   background: #f3f2e9;
   color: #353a32;
   font-family: Georgia, "Times New Roman", serif;
@@ -13,53 +17,48 @@ body {
   line-height: 1.75;
 }
 
-/* HIDDEN RADIO BUTTONS */
-.tab-radio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
 /* TOP NAVIGATION */
+body > nav,
 .top-nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  z-index: 1000;
+
   display: flex;
   justify-content: center;
-  gap: 5px;
-  padding: 10px 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 12px 15px;
   background: #e8e9df;
   border-bottom: 1px solid #d5d9ce;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-.top-nav label,
+body > nav button,
 .top-nav button {
   min-width: 110px;
-  padding: 9px 12px;
+  padding: 10px 16px;
   border: none;
-  border-radius: 6px;
-  background: transparent;
-  color: #505b4d;
+  border-radius: 7px;
+  background: #e1e6da;
+  color: #455344;
   font:
-    600 14px/1.4 Arial,
+    600 14px Arial,
     sans-serif;
-  text-align: center;
   cursor: pointer;
+  transition: 0.2s;
 }
 
-.top-nav label:hover,
+body > nav button:hover,
 .top-nav button:hover {
-  background: #dfe3d8;
+  background: #d1dacb;
 }
 
-/* ACTIVE TOP NAVIGATION */
-#tab-chapters:checked ~ .top-nav label[for="tab-chapters"],
-#tab-case-studies:checked ~ .top-nav label[for="tab-case-studies"],
-#tab-old-exams:checked ~ .top-nav label[for="tab-old-exams"],
-#tab-quick-notes:checked ~ .top-nav label[for="tab-quick-notes"],
+body > nav button.active,
 .top-nav button.active {
   background: #526b55;
   color: white;
@@ -69,7 +68,7 @@ body {
 header {
   max-width: 850px;
   margin: 0 auto;
-  padding: 75px 22px 12px;
+  padding: 105px 22px 15px;
   text-align: center;
 }
 
@@ -83,29 +82,26 @@ header h1 {
 
 header p,
 .subtitle {
-  margin: 5px 0;
+  margin: 6px 0;
   color: #788274;
   font:
-    13px/1.5 Arial,
+    14px/1.5 Arial,
     sans-serif;
 }
 
-/* MAIN READING AREA */
+/* MAIN CONTENT */
 main {
+  width: 100%;
   max-width: 850px;
   margin: 0 auto;
-  padding: 12px 22px 40px;
+  padding: 15px 22px 40px;
 }
 
-/* SECTION VISIBILITY */
+/* MAIN SECTIONS */
 main section {
   display: none;
 }
 
-#tab-chapters:checked ~ main #chapters,
-#tab-case-studies:checked ~ main #case-studies,
-#tab-old-exams:checked ~ main #old-exams,
-#tab-quick-notes:checked ~ main #quick-notes,
 main section.active {
   display: block;
 }
@@ -157,24 +153,30 @@ strong {
   color: #354d3a;
 }
 
-/* SUB NAVIGATION */
+/* CHAPTER NAVIGATION */
 .subnav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 20px 0;
-  padding: 10px 0;
+  padding: 10px 0 15px;
   border-bottom: 1px solid #d9dfd3;
 }
 
 .subnav button {
-  padding: 8px 13px;
+  padding: 10px 17px;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #e7eadf;
   color: #455344;
+  font:
+    14px Arial,
+    sans-serif;
   cursor: pointer;
-  font-size: 13px;
+}
+
+.subnav button:hover {
+  background: #d5dfd1;
 }
 
 .subnav button.active {
@@ -188,13 +190,13 @@ strong {
 .note,
 .answer {
   margin: 15px 0 20px;
-  padding: 13px 16px;
-  border-radius: 5px;
+  padding: 16px 20px;
+  border-radius: 6px;
 }
 
 .intro {
   background: #e9e9dc;
-  border-left: 4px solid #87977e;
+  border-left: 5px solid #87977e;
 }
 
 .topic {
@@ -226,7 +228,7 @@ strong {
   font-weight: bold;
 }
 
-/* CODE BLOCKS */
+/* CODE */
 pre {
   overflow-x: auto;
   margin: 15px 0;
@@ -287,32 +289,34 @@ th {
   color: #354d3a;
 }
 
-/* FIXED BOTTOM SUBJECT LINKS */
+/* FIXED SUBJECT FOOTER */
 .subject-footer {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
+  z-index: 2000;
   padding: 12px 22px;
   background: #f3f0e6;
-  z-index: 1000;
+  border-top: 1px solid #d5d9ce;
 }
 
 .subject-footer nav {
   display: flex;
   justify-content: flex-start;
   align-items: center;
-  gap: 15px;
-  max-width: 760px;
+  gap: 18px;
+  max-width: 850px;
   margin: auto;
 }
 
 .subject-footer a {
-  text-decoration: none;
-  color: #52604f;
-  font-size: 12px;
-  font-weight: 600;
   padding: 0;
+  color: #52604f;
+  font:
+    600 13px Arial,
+    sans-serif;
+  text-decoration: none;
 }
 
 .subject-footer a.active {
@@ -323,43 +327,29 @@ th {
   color: #81977c;
 }
 
-/* MOBILE FOOTER */
-@media (max-width: 520px) {
-  .subject-footer {
-    padding: 12px 18px;
-  }
-
-  .subject-footer nav {
-    gap: 18px;
-  }
-
-  .subject-footer a {
-    font-size: 13px;
-  }
-}
-
-/* MOBILE DESIGN */
+/* MOBILE */
 @media (max-width: 600px) {
   body {
     font-size: 16px;
     line-height: 1.7;
   }
 
+  body > nav,
   .top-nav {
-    gap: 3px;
-    padding: 8px 4px;
+    gap: 4px;
+    padding: 9px 5px;
   }
 
-  .top-nav label,
+  body > nav button,
   .top-nav button {
     min-width: 0;
     flex: 1;
-    padding: 9px 4px;
+    padding: 10px 5px;
     font-size: 12px;
   }
 
   header {
-    padding: 70px 16px 10px;
+    padding: 100px 16px 10px;
   }
 
   header h1 {
@@ -378,10 +368,6 @@ th {
     font-size: 19px;
   }
 
-  h4 {
-    font-size: 16px;
-  }
-
   pre {
     padding: 13px;
     font-size: 12px;
@@ -396,8 +382,15 @@ th {
     padding: 7px;
   }
 
+  .subject-footer {
+    padding: 12px 16px;
+  }
+
+  .subject-footer nav {
+    gap: 17px;
+  }
+
   .subject-footer a {
-    padding: 9px 3px;
-    font-size: 11px;
+    font-size: 12px;
   }
 }
